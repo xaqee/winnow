@@ -89,7 +89,7 @@ Links: Features (`#features`) · How it works (`#how`) · Privacy (`#privacy`) �
 - **Supporting line:** See what fills your Mac, understand it in plain language, and choose what goes. Scanning only
   reads, and files you remove go to Trash, so you can put them back.
 - **Primary call to action:** **[TBD]** Use Apple's official "Download on the Mac App Store" badge (section 7.4) once
-  the listing is live, or a "Download for Mac" button that links to the notarized zip.
+  the listing is live, or a "Download for Mac" button that links to the notarized disk image.
 - **Secondary call to action:** View the source on GitHub → `https://github.com/xaqee/winnow`
 - **Small print under the buttons:** macOS 26 or later · Apple silicon · Open source **[add "· Free" only if it is]**
 - **Visual:** the app icon (section 7.1) above or beside the Overview screenshot (`05-overview.png`), shown in a soft
@@ -531,13 +531,15 @@ Avoid "Mac Cleaner" as a heading or name; using "Mac cleaner app" inside a sente
 
 ## 10. Direct download (if offered)
 
-`Scripts/release.sh` produces a Developer ID signed, notarized and stapled `Winnow-<version>.zip` and prints its
-SHA-256 checksum.
+For each version tag, the Release workflow (`.github/workflows/release.yml`) attaches `Winnow-<version>.dmg` and
+its SHA-256 checksum to the GitHub release. Once the Developer ID secrets are set, the disk image is signed,
+notarized and stapled; until then releases are test pre-releases that macOS warns about, so don't link to them
+from the website ([Documentation/Releasing.md](../Documentation/Releasing.md)).
 
-- Host the zip at a stable, versioned URL, for example `https://xaqee.com/winnow/download/Winnow-1.0.0.zip`, plus a
-  `latest` link that always points to the newest version.
+- Link the download button to the release page, `https://github.com/xaqee/winnow/releases/latest`, or host a copy
+  of the disk image at a stable, versioned URL such as `https://xaqee.com/winnow/download/Winnow-1.0.0.dmg`.
 - Show the version, release date, size and SHA-256 next to the download button.
-- Add short install steps: "Open the zip, drag Winnow to Applications, then open it from Applications."
+- Add short install steps: "Open the disk image, drag Winnow to Applications, then open it from Applications."
 - Winnow has no built-in updater yet, so the page is where people find new versions. Keep a short "What's new"
   list or a link to GitHub Releases.
 

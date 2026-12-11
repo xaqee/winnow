@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Builds a Developer ID signed, notarized and stapled Winnow.app plus a zip for download.
+# Builds a Developer ID signed, notarized and stapled Winnow.app plus a zip and a disk image for download.
 # Nothing here runs without your own credentials:
-#   WINNOW_BUNDLE_ID   optional; defaults to the project's identifier (com.example placeholders are refused)
+#   WINNOW_BUNDLE_ID       optional; defaults to the project's identifier (com.example placeholders are refused)
 #   DEVELOPMENT_TEAM       your Apple team ID
 #   SIGN_IDENTITY          e.g. "Developer ID Application: Your Name (TEAMID)"
 #   NOTARY_PROFILE         a notarytool keychain profile (xcrun notarytool store-credentials NAME ...)
+#   NOTARY_KEYCHAIN        optional; the keychain holding that profile, when it is not the default one
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 cd "$ROOT"
@@ -56,17 +57,12 @@ if codesign -d --entitlements - --xml "$APP" 2>/dev/null | grep -q "get-task-all
 fi
 
 ditto -c -k --keepParent "$APP" "$OUT/Winnow-notarize.zip"
-SUBMISSION=$(xcrun notarytool submit "$OUT/Winnow-notarize.zip" --keychain-profile "$NOTARY_PROFILE" --wait --output-format json)
-STATUS=$(plutil -extract status raw -o - - <<<"$SUBMISSION")
-if [ "$STATUS" != "Accepted" ]; then
-  xcrun notarytool log "$(plutil -extract id raw -o - - <<<"$SUBMISSION")" --keychain-profile "$NOTARY_PROFILE" >&2 || true
-  echo "Notarization status: $STATUS" >&2
-  exit 1
-fi
+Scripts/notarize.sh "$OUT/Winnow-notarize.zip"
 xcrun stapler staple "$APP"
 spctl --assess --type execute --verbose=2 "$APP"
 rm "$OUT/Winnow-notarize.zip"
 VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Contents/Info.plist")
 ditto -c -k --keepParent "$APP" "$OUT/Winnow-$VERSION.zip"
-shasum -a 256 "$OUT/Winnow-$VERSION.zip"
-echo "Notarized and stapled: $APP and $OUT/Winnow-$VERSION.zip"
+SIGN_IDENTITY="$SIGN_IDENTITY" NOTARY_PROFILE="$NOTARY_PROFILE" Scripts/make-dmg.sh "$APP" "$OUT/Winnow-$VERSION.dmg"
+shasum -a 256 "$OUT/Winnow-$VERSION.zip" "$OUT/Winnow-$VERSION.dmg"
+echo "Notarized and stapled: $APP, $OUT/Winnow-$VERSION.zip and $OUT/Winnow-$VERSION.dmg"

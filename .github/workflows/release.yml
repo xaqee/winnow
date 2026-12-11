@@ -1,0 +1,164 @@
+name: Release
+
+# Builds Winnow, packages it as a disk image (.dmg) and attaches it to a GitHub release.
+#
+#   Push a version tag (git tag v1.0.0 && git push origin v1.0.0): builds, then creates the release for that
+#   tag, or adds the disk image to it if the release already exists. The tag must match MARKETING_VERSION.
+#   Run it from the Actions tab: builds the disk image as a workflow artifact only. Nothing is published.
+#
+# Signing (see Documentation/Releasing.md): with all five secrets below, the app and the disk image are
+# Developer ID signed, notarized and stapled by Scripts/release.sh. With none, the app is ad-hoc signed and a tag
+# release is published as a pre-release that macOS warns about. Setting only some of them fails the run.
+#   DEVELOPER_ID_CERTIFICATE_P12       base64 of a .p12 holding the Developer ID Application certificate and key
+#   DEVELOPER_ID_CERTIFICATE_PASSWORD  the password of that .p12
+#   NOTARY_API_KEY_P8                  contents of an App Store Connect API key file (AuthKey_XXXXXXXXXX.p8)
+#   NOTARY_API_KEY_ID                  that key's ID
+#   NOTARY_API_ISSUER_ID               the issuer ID from the App Store Connect API keys page
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  release:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      # The toolchain pinned in Documentation/Toolchain.md; Scripts/env.sh keeps a DEVELOPER_DIR that is already set.
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check toolchain and version
+        run: |
+          xcodebuild -version
+          VERSION=$(sed -n 's/.*MARKETING_VERSION = \(.*\);/\1/p' Winnow.xcodeproj/project.pbxproj | sort -u)
+          if [ -z "$VERSION" ] || [ "$(printf '%s\n' "$VERSION" | wc -l | tr -d ' ')" != 1 ]; then
+            echo "::error::MARKETING_VERSION is missing or differs between build configurations"
+            exit 1
+          fi
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match MARKETING_VERSION $VERSION. Tag the commit v$VERSION."
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Choose signing
+        env:
+          P12: ${{ secrets.DEVELOPER_ID_CERTIFICATE_P12 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          KEY: ${{ secrets.NOTARY_API_KEY_P8 }}
+          KEY_ID: ${{ secrets.NOTARY_API_KEY_ID }}
+          ISSUER: ${{ secrets.NOTARY_API_ISSUER_ID }}
+        run: |
+          count=0
+          for value in "$P12" "$P12_PASSWORD" "$KEY" "$KEY_ID" "$ISSUER"; do
+            if [ -n "$value" ]; then count=$((count + 1)); fi
+          done
+          case "$count" in
+            5) echo "SIGNED=true" >> "$GITHUB_ENV" ;;
+            0) echo "SIGNED=false" >> "$GITHUB_ENV"
+               echo "::warning::No signing secrets, so this is an ad-hoc signed test build that is not notarized." ;;
+            *) echo "::error::Only $count of the 5 signing secrets are set. Set all of them, or none for a test build."
+               exit 1 ;;
+          esac
+
+      - name: Import the signing certificate and notary key
+        if: env.SIGNED == 'true'
+        env:
+          P12: ${{ secrets.DEVELOPER_ID_CERTIFICATE_P12 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          KEY: ${{ secrets.NOTARY_API_KEY_P8 }}
+          KEY_ID: ${{ secrets.NOTARY_API_KEY_ID }}
+          ISSUER: ${{ secrets.NOTARY_API_ISSUER_ID }}
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD=$(uuidgen)
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          echo "KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          printf '%s' "$P12" | base64 --decode > "$RUNNER_TEMP/developer-id.p12"
+          security import "$RUNNER_TEMP/developer-id.p12" -k "$KEYCHAIN" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/developer-id.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN" | sed -n 's/.*"\(Developer ID Application: .*\)"$/\1/p' | head -n 1)
+          if [ -z "$IDENTITY" ]; then
+            echo "::error::DEVELOPER_ID_CERTIFICATE_P12 holds no Developer ID Application identity"
+            exit 1
+          fi
+          TEAM=$(printf '%s' "$IDENTITY" | sed -n 's/.*(\([A-Z0-9]\{10\}\))$/\1/p')
+
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/notary-key.p8"
+          xcrun notarytool store-credentials winnow-notary --key "$RUNNER_TEMP/notary-key.p8" \
+            --key-id "$KEY_ID" --issuer "$ISSUER" --keychain "$KEYCHAIN"
+          rm "$RUNNER_TEMP/notary-key.p8"
+          {
+            echo "SIGN_IDENTITY=$IDENTITY"
+            echo "DEVELOPMENT_TEAM=$TEAM"
+            echo "NOTARY_PROFILE=winnow-notary"
+            echo "NOTARY_KEYCHAIN=$KEYCHAIN"
+          } >> "$GITHUB_ENV"
+
+      - name: Test, build, sign and notarize
+        if: env.SIGNED == 'true'
+        run: Scripts/release.sh
+
+      - name: Test and build an ad-hoc signed test disk image
+        if: env.SIGNED == 'false'
+        run: |
+          Scripts/test.sh
+          # The committed project signs with a personal "Apple Development" identity that CI doesn't have.
+          Scripts/build.sh Release CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+          Scripts/make-dmg.sh build/Winnow.app "build/release/Winnow-$VERSION.dmg"
+
+      - name: Verify the disk image and write its checksum
+        run: |
+          DMG="build/release/Winnow-$VERSION.dmg"
+          hdiutil verify "$DMG"
+          (cd build/release && shasum -a 256 "Winnow-$VERSION.dmg" > "Winnow-$VERSION.dmg.sha256")
+          cat "$DMG.sha256"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Winnow-${{ env.VERSION }}${{ env.SIGNED != 'true' && '-unsigned' || '' }}
+          path: |
+            build/release/Winnow-${{ env.VERSION }}.dmg
+            build/release/Winnow-${{ env.VERSION }}.dmg.sha256
+          if-no-files-found: error
+
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          files=("build/release/Winnow-$VERSION.dmg" "build/release/Winnow-$VERSION.dmg.sha256")
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "${files[@]}" --clobber
+          elif [ "$SIGNED" = true ]; then
+            gh release create "$TAG" "${files[@]}" --verify-tag --title "Winnow $VERSION" --generate-notes
+          else
+            cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          **Test build: not signed with a Developer ID or notarized.** macOS will say it can't verify Winnow. To open
+          it anyway, try opening Winnow once, then go to System Settings › Privacy & Security and choose Open Anyway.
+          NOTES
+            gh release create "$TAG" "${files[@]}" --verify-tag --title "Winnow $VERSION (test build)" \
+              --prerelease --notes "$(cat "$RUNNER_TEMP/notes.md")" --generate-notes
+          fi
+
+      - name: Remove the signing keychain
+        if: always() && env.KEYCHAIN != ''
+        run: security delete-keychain "$KEYCHAIN"
