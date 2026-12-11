@@ -23,10 +23,14 @@ Scripts/demo.sh            # Debug build against a generated demo home; nothing 
 Scripts/demo.sh snapshots  # scripted walkthrough of every screen -> build/snapshots/*.png
 Scripts/sync-strings.sh    # collects app and engine strings into App/Resources/Localizable.xcstrings
 Scripts/release.sh         # Developer ID signing, notarization and stapling (needs your credentials; see the script)
+Scripts/make-dmg.sh        # packages an app as a disk image (Winnow-<version>.dmg)
 ```
 
 Open `Winnow.xcodeproj` in Xcode to develop. After adding or removing files, run
 `Scripts/generate-project.sh` (XcodeGen).
+
+To publish a version, push a tag such as `v1.0.0`: the Release workflow builds the disk image and attaches it to
+the GitHub release. See [Documentation/Releasing.md](Documentation/Releasing.md).
 
 ## What it does
 

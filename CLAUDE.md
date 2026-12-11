@@ -19,6 +19,8 @@ predate the rename and use the earlier working name ClearSpace.
 - Tests: `Scripts/test.sh`
 - App build: `Scripts/build.sh` (Release) or `Scripts/build.sh Debug`
 - Try it safely: `Scripts/demo.sh` (generated demo home, demo Trash). `Scripts/demo.sh snapshots` writes screenshots.
+- Release: push a `v<version>` tag; `.github/workflows/release.yml` attaches the disk image to the GitHub release
+  (`Documentation/Releasing.md`).
 
 ## Rules
 

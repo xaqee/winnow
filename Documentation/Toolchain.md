@@ -20,9 +20,11 @@ on-device only), UserNotifications, ServiceManagement (launch at login) and Char
 ## Not yet integrated
 
 - **Sparkle 2.10.0** (updates) and licensing: no network code exists in the app yet.
-- **Developer ID signing and notarization**: `Scripts/build.sh` signs ad hoc. `Scripts/release.sh` archives,
-  signs with a Developer ID identity, notarizes with a `notarytool` keychain profile, staples and verifies with
-  `spctl`. It needs `DEVELOPMENT_TEAM`, `SIGN_IDENTITY` and `NOTARY_PROFILE`; `WINNOW_BUNDLE_ID` overrides the
+- **Developer ID signing and notarization**: `Scripts/build.sh` signs as the project is set up (pass
+  `CODE_SIGN_IDENTITY=-` for ad hoc, as CI does). `Scripts/release.sh` archives, signs with a Developer ID identity,
+  notarizes with a `notarytool` keychain profile, staples and verifies with `spctl`, then packages a zip and a disk
+  image (`Scripts/make-dmg.sh`). The Release workflow runs it on GitHub's `xcode-27` runner ([Releasing.md](Releasing.md)).
+  It needs `DEVELOPMENT_TEAM`, `SIGN_IDENTITY` and `NOTARY_PROFILE`; `WINNOW_BUNDLE_ID` overrides the
   project's identifier, and a `com.example` placeholder is refused. Not yet run end to end (no Developer ID on the build machine).
 - **Privacy manifest**: `App/Resources/PrivacyInfo.xcprivacy` declares no tracking or collection and the
   required-reason APIs used (UserDefaults CA92.1, file timestamps DDA9.1/3B52.1, disk space 85F4.1, system boot
