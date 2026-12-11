@@ -40,7 +40,7 @@ extension Preferences {
 extension AppModel {
     // MARK: Background checks
 
-    /// Low-frequency checks while ClearSpace runs: a volume reading, low space and scan reminders.
+    /// Low-frequency checks while Winnow runs: a volume reading, low space and scan reminders.
     /// Nothing here scans or cleans; a reminder only opens the app.
     func startBackgroundChecks() {
         monitorTask?.cancel()
@@ -68,7 +68,7 @@ extension AppModel {
         guard policy.shouldAlert(available: volume.availableCapacity, total: volume.totalCapacity, last: prefs.lastLowSpaceAlert) else { return }
         prefs.lastLowSpaceAlert = LowSpaceAlert(date: Date(), available: volume.availableCapacity)
         await Notifier.post(id: "low-space", title: String(localized: "\(volume.name) is almost full"),
-                            body: String(localized: "Only \(Fmt.bytes(volume.availableCapacity)) is free. Open Mac Cleaner to see what you could review. Nothing is removed for you."))
+                            body: String(localized: "Only \(Fmt.bytes(volume.availableCapacity)) is free. Open Winnow to see what you could review. Nothing is removed for you."))
     }
 
     func checkReminder() async {
@@ -76,7 +76,7 @@ extension AppModel {
         guard reminderInterval.shouldRemind(lastScan: lastScan, lastReminder: prefs.lastReminder), let lastScan else { return }
         prefs.lastReminder = Date()
         await Notifier.post(id: "scan-reminder", title: String(localized: "Time for a storage check"),
-                            body: String(localized: "Your last scan was \(Fmt.relative(lastScan)). Open Mac Cleaner to refresh it."))
+                            body: String(localized: "Your last scan was \(Fmt.relative(lastScan)). Open Winnow to refresh it."))
     }
 
     var scanIsOverdue: Bool { reminderInterval.isOverdue(lastScan: lastScan) }
@@ -101,7 +101,7 @@ extension AppModel {
         do {
             try LoginItem.set(enabled)
         } catch {
-            showToast(enabled ? String(localized: "macOS did not allow Mac Cleaner to open at login.") : String(localized: "Could not turn off opening at login."))
+            showToast(enabled ? String(localized: "macOS did not allow Winnow to open at login.") : String(localized: "Could not turn off opening at login."))
         }
         loginItemState = LoginItem.state
     }

@@ -229,7 +229,7 @@ private struct LeftoversPane: View {
         let rows = model.leftovers.filter { model.matchesSearch($0.path) }
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Note(text: "No installed app has these names. They may be left from apps you removed, or belong to a helper or an app on a disconnected drive. Mac Cleaner only lists them; look in Finder before removing anything.", style: .calm, icon: "info.circle")
+                Note(text: "No installed app has these names. They may be left from apps you removed, or belong to a helper or an app on a disconnected drive. Winnow only lists them; look in Finder before removing anything.", style: .calm, icon: "info.circle")
                 VStack(spacing: 0) {
                     ForEach(Array(rows.enumerated()), id: \.element.id) { index, item in
                         HStack(spacing: 10) {

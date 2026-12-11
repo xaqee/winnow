@@ -4,11 +4,17 @@ import SwiftUI
 enum AppInfo {
     static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—" }
     static var build: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—" }
-    static var copyright: String? { Bundle.main.object(forInfoDictionaryKey: "NSHumanReadableCopyright") as? String }
-    /// Support and contact page. Opens in the browser; the app itself makes no network requests.
-    static let supportURL = URL(string: "https://amal-mathew.blogspot.com/p/support-contact.html")!
+    /// The Info.plist notice carries no year, so it never goes stale; the current Gregorian year is added after "©".
+    static var copyright: String? {
+        guard let notice = Bundle.main.object(forInfoDictionaryKey: "NSHumanReadableCopyright") as? String else { return nil }
+        let year = Calendar(identifier: .gregorian).component(.year, from: .now)
+        return notice.replacingOccurrences(of: "© ", with: "© \(year) ")
+    }
+    /// Website, also the support and contact page. Links open in the browser; the app itself makes no network requests.
+    static let supportURL = URL(string: "https://xaqee.com/winnow")!
+    static let sourceURL = URL(string: "https://github.com/xaqee/winnow")!
     /// Shown on the privacy policy. Change it whenever the policy text changes.
-    static let privacyPolicyDate = DateComponents(calendar: Calendar(identifier: .gregorian), year: 2026, month: 11, day: 7).date!
+    static let privacyPolicyDate = DateComponents(calendar: Calendar(identifier: .gregorian), year: 2026, month: 12, day: 11).date!
 
     static var system: String {
         let version = ProcessInfo.processInfo.operatingSystemVersion
@@ -48,6 +54,7 @@ struct AboutView: View {
             .padding(.top, 18)
             .padding(.horizontal, 28)
             VStack(spacing: 4) {
+                Text("Winnow is an open-source project by Xaqee.").foregroundStyle(Palette.text2)
                 if let copyright = AppInfo.copyright {
                     Text(copyright).foregroundStyle(Palette.text3)
                 }
@@ -55,6 +62,8 @@ struct AboutView: View {
                     Button("Privacy Policy") { openWindow(id: "privacy") }
                     Text("·").foregroundStyle(Palette.text3).accessibilityHidden(true)
                     Link("Support", destination: AppInfo.supportURL)
+                    Text("·").foregroundStyle(Palette.text3).accessibilityHidden(true)
+                    Link("Source Code", destination: AppInfo.sourceURL)
                 }
                 .buttonStyle(.link)
             }
@@ -73,11 +82,11 @@ struct AboutView: View {
     var identity: some View {
         VStack(spacing: 6) {
             VStack(spacing: 2) {
-                Text("Mac \(Text("Cleaner").foregroundStyle(Palette.accent))")
+                Text("Winnow")
                     .font(.system(size: 28, weight: .bold))
                     .tracking(-0.5)
                     .foregroundStyle(Palette.text)
-                Text("Storage & Cleanup")
+                Text("Disk Space Cleanup")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(Palette.text2)
             }
@@ -92,7 +101,7 @@ struct AboutView: View {
             .foregroundStyle(Palette.text3)
             .monospacedDigit()
             .entrance(shown, order: 2)
-            Text("See what fills your Mac, understand it in plain language, and choose what goes.")
+            Text("Free up space. Keep what matters.")
                 .font(.system(size: 13))
                 .foregroundStyle(Palette.text2)
                 .multilineTextAlignment(.center)
@@ -389,7 +398,7 @@ struct AboutMenuItem: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Button("About Mac Cleaner") { openWindow(id: "about") }
+        Button("About Winnow") { openWindow(id: "about") }
     }
 }
 
@@ -400,7 +409,7 @@ struct HelpMenuItems: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Button("Mac Cleaner Help") {
+        Button("Winnow Help") {
             model.aboutPage = .overview
             openWindow(id: "about")
         }

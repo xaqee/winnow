@@ -1,12 +1,12 @@
 #!/usr/bin/env swift
-// Builds a disposable demo "home" folder for trying ClearSpace without touching real files.
-// Usage: swift Scripts/make-demo-home.swift /tmp/ClearSpaceDemo
-// Then run a Debug build with: -ClearSpaceDemoHome /tmp/ClearSpaceDemo
+// Builds a disposable demo "home" folder for trying Winnow without touching real files.
+// Usage: swift Scripts/make-demo-home.swift /tmp/WinnowDemo
+// Then run a Debug build with: -WinnowDemoHome /tmp/WinnowDemo
 import AppKit
 import AVFoundation
 import Foundation
 
-let root = CommandLine.arguments.dropFirst().first ?? NSTemporaryDirectory() + "ClearSpaceDemo"
+let root = CommandLine.arguments.dropFirst().first ?? NSTemporaryDirectory() + "WinnowDemo"
 let fm = FileManager.default
 try? fm.removeItem(atPath: root)
 

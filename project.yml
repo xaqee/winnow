@@ -1,7 +1,7 @@
 # XcodeGen spec. Regenerate the project with: Scripts/generate-project.sh
-name: ClearSpace
+name: Winnow
 options:
-  bundleIdPrefix: com.clean.my.mac.storage
+  bundleIdPrefix: com.xaqee
   deploymentTarget:
     macOS: "26.0"
   createIntermediateGroups: true
@@ -15,10 +15,10 @@ settings:
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 packages:
-  ClearSpaceKit:
-    path: Packages/ClearSpaceKit
+  WinnowKit:
+    path: Packages/WinnowKit
 targets:
-  ClearSpace:
+  Winnow:
     type: application
     platform: macOS
     sources:
@@ -26,19 +26,19 @@ targets:
         excludes:
           - "Resources/Info.plist"
     dependencies:
-      - package: ClearSpaceKit
-        product: ClearSpaceKit
+      - package: WinnowKit
+        product: WinnowKit
     settings:
       base:
-        PRODUCT_NAME: Mac Cleaner
-        PRODUCT_MODULE_NAME: ClearSpace
-        # Scripts/release.sh overrides CLEARSPACE_BUNDLE_ID, never PRODUCT_BUNDLE_IDENTIFIER: a command-line
+        PRODUCT_NAME: Winnow
+        PRODUCT_MODULE_NAME: Winnow
+        # Scripts/release.sh overrides WINNOW_BUNDLE_ID, never PRODUCT_BUNDLE_IDENTIFIER: a command-line
         # PRODUCT_BUNDLE_IDENTIFIER reaches every target, giving GRDB's resource bundle the app's identifier.
-        CLEARSPACE_BUNDLE_ID: com.clean.my.mac.storage.cleaner
-        PRODUCT_BUNDLE_IDENTIFIER: $(CLEARSPACE_BUNDLE_ID)
+        WINNOW_BUNDLE_ID: com.xaqee.winnow
+        PRODUCT_BUNDLE_IDENTIFIER: $(WINNOW_BUNDLE_ID)
         INFOPLIST_FILE: App/Resources/Info.plist
         GENERATE_INFOPLIST_FILE: NO
-        CODE_SIGN_ENTITLEMENTS: Config/Entitlements/ClearSpace.entitlements
+        CODE_SIGN_ENTITLEMENTS: Config/Entitlements/Winnow.entitlements
         CODE_SIGN_STYLE: Manual
         CODE_SIGN_IDENTITY: "-"
         ENABLE_HARDENED_RUNTIME: YES
@@ -54,10 +54,10 @@ targets:
         Release:
           SWIFT_OPTIMIZATION_LEVEL: "-O"
 schemes:
-  ClearSpace:
+  Winnow:
     build:
       targets:
-        ClearSpace: all
+        Winnow: all
     run:
       config: Debug
     archive:

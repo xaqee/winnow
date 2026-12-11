@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "5F1E23A879FFFA6B6D805281"
-               BuildableName = "Mac Cleaner.app"
-               BlueprintName = "ClearSpace"
-               ReferencedContainer = "container:ClearSpace.xcodeproj">
+               BuildableName = "Winnow.app"
+               BlueprintName = "Winnow"
+               ReferencedContainer = "container:Winnow.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -31,9 +31,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5F1E23A879FFFA6B6D805281"
-            BuildableName = "Mac Cleaner.app"
-            BlueprintName = "ClearSpace"
-            ReferencedContainer = "container:ClearSpace.xcodeproj">
+            BuildableName = "Winnow.app"
+            BlueprintName = "Winnow"
+            ReferencedContainer = "container:Winnow.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -54,9 +54,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5F1E23A879FFFA6B6D805281"
-            BuildableName = "Mac Cleaner.app"
-            BlueprintName = "ClearSpace"
-            ReferencedContainer = "container:ClearSpace.xcodeproj">
+            BuildableName = "Winnow.app"
+            BlueprintName = "Winnow"
+            ReferencedContainer = "container:Winnow.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -71,9 +71,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5F1E23A879FFFA6B6D805281"
-            BuildableName = "Mac Cleaner.app"
-            BlueprintName = "ClearSpace"
-            ReferencedContainer = "container:ClearSpace.xcodeproj">
+            BuildableName = "Winnow.app"
+            BlueprintName = "Winnow"
+            ReferencedContainer = "container:Winnow.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

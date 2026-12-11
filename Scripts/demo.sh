@@ -6,16 +6,16 @@
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 cd "$ROOT"
-DEMO="${CLEARSPACE_DEMO_HOME:-${TMPDIR:-/tmp}/ClearSpaceDemo}"
+DEMO="${WINNOW_DEMO_HOME:-${TMPDIR:-/tmp}/WinnowDemo}"
 swift Scripts/make-demo-home.swift "$DEMO"
-xcodebuild -project ClearSpace.xcodeproj -scheme ClearSpace -configuration Debug \
+xcodebuild -project Winnow.xcodeproj -scheme Winnow -configuration Debug \
   -derivedDataPath build/DerivedData build | grep -E "error:|BUILD" || true
-BIN="build/DerivedData/Build/Products/Debug/Mac Cleaner.app/Contents/MacOS/Mac Cleaner"
+BIN="build/DerivedData/Build/Products/Debug/Winnow.app/Contents/MacOS/Winnow"
 if [ "${1:-}" = "snapshots" ]; then
   rm -rf build/snapshots
-  "$BIN" -ClearSpaceDemoHome "$DEMO" -ClearSpaceSnapshotDir "$ROOT/build/snapshots" ${2:+-ClearSpaceSnapshotSize "$2"} \
-    ${CLEARSPACE_DRAW_VIEWS:+-ClearSpaceSnapshotDrawViews YES}
+  "$BIN" -WinnowDemoHome "$DEMO" -WinnowSnapshotDir "$ROOT/build/snapshots" ${2:+-WinnowSnapshotSize "$2"} \
+    ${WINNOW_DRAW_VIEWS:+-WinnowSnapshotDrawViews YES}
   echo "Snapshots in build/snapshots"
 else
-  "$BIN" -ClearSpaceDemoHome "$DEMO"
+  "$BIN" -WinnowDemoHome "$DEMO"
 fi

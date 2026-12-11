@@ -34,7 +34,7 @@ private struct WelcomeStep: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             BrandMark(size: 52)
-            Text("Welcome to Mac Cleaner")
+            Text("Welcome to Winnow")
                 .font(.system(size: 27, weight: .bold))
                 .tracking(-0.4)
             Text("See what fills your Mac, understand it in plain language, and choose what goes.")

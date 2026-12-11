@@ -300,9 +300,9 @@ enum KnownLocations {
         case .outsideScan:
             return String(localized: "System files, apps, other users and folders you did not choose. macOS manages much of this space. It is never treated as junk.")
         case .protectedPackage:
-            return String(localized: "A library managed by its app (such as Photos or Music). Mac Cleaner does not open it. Manage it from its own app.")
+            return String(localized: "A library managed by its app (such as Photos or Music). Winnow does not open it. Manage it from its own app.")
         case .package:
-            return String(localized: "Apps and documents stored as packages are measured as one item. Mac Cleaner never removes files from inside them.")
+            return String(localized: "Apps and documents stored as packages are measured as one item. Winnow never removes files from inside them.")
         case .smallerItems:
             return String(localized: "Files under 512 KB, grouped to keep the map readable.")
         case .unreadable:
@@ -323,7 +323,7 @@ enum KnownLocations {
     static let folderNotes: [String: String] = [
         "Downloads": "Files you saved from the web, mail and messages. Old installers and archives here are often no longer needed.",
         "Desktop": "Files on your desktop. Screenshots tend to collect here.",
-        "Documents": "Your documents. Mac Cleaner only suggests removing verified identical copies or files you pick.",
+        "Documents": "Your documents. Winnow only suggests removing verified identical copies or files you pick.",
         "Pictures": "Pictures and photo exports. A Photos library inside is measured by Photos, not opened here.",
         "Movies": "Videos and screen recordings, often the largest files on a Mac.",
         "Music": "Music and audio files. The Music library is managed by the Music app.",

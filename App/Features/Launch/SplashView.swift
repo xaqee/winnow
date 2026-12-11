@@ -37,7 +37,7 @@ struct SplashView: View {
             finish()
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Mac Cleaner")
+        .accessibilityLabel("Winnow")
         .accessibilityHint("Starting. Press any key to skip.")
     }
 
@@ -82,12 +82,12 @@ private struct SplashFrame: View {
             VStack(spacing: 30) {
                 emblem
                 VStack(spacing: 12) {
-                    Text("Mac \(Text("Cleaner").foregroundStyle(Palette.accent))")
+                    Text("Winnow")
                         .font(.system(size: 38, weight: .bold))
                         .tracking(-0.8)
                         .foregroundStyle(Palette.text)
                         .textRenderer(CascadeTextRenderer(t: t, start: 0.55))
-                    Text("See what fills your Mac. Choose what goes.")
+                    Text("Free up space. Keep what matters.")
                         .font(.system(size: 15))
                         .foregroundStyle(Palette.text2)
                         .opacity(Motion.easeOut(Motion.progress(t, 1.0, 0.45)))

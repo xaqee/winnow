@@ -7,7 +7,7 @@ import UserNotifications
 final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
     var openFolders: (([URL]) -> Void)?
     var onNotification: ((String?) -> Void)?
-    /// When true (menu bar item on), closing the window keeps ClearSpace running in the menu bar.
+    /// When true (menu bar item on), closing the window keeps Winnow running in the menu bar.
     /// Reads the saved setting until the window connects the live model (it can do so after launch finishes).
     var keepsRunningInMenuBar: () -> Bool = { Preferences().showInMenuBar }
     private var pending: [URL] = []
@@ -46,12 +46,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 }
 
 @main
-struct ClearSpaceApp: App {
+struct WinnowApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model = AppModel()
 
     var body: some Scene {
-        Window("Mac Cleaner", id: "main") {
+        Window("Winnow", id: "main") {
             RootView()
                 .environment(model)
                 .frame(minWidth: 880, minHeight: 600)
@@ -97,7 +97,7 @@ struct ClearSpaceApp: App {
             }
         }
 
-        Window("About Mac Cleaner", id: "about") {
+        Window("About Winnow", id: "about") {
             AboutView()
                 .environment(model)
                 .preferredColorScheme(model.appearance.colorScheme)
@@ -127,7 +127,7 @@ struct ClearSpaceApp: App {
                 .preferredColorScheme(model.appearance.colorScheme)
         }
 
-        MenuBarExtra("Mac Cleaner", systemImage: Icon.disk, isInserted: $model.showInMenuBar) {
+        MenuBarExtra("Winnow", systemImage: Icon.disk, isInserted: $model.showInMenuBar) {
             MenuBarView()
                 .environment(model)
         }

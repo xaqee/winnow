@@ -100,9 +100,9 @@ public final class ScanSession: Sendable {
     private let gate = PauseGate()
     private let throttle = Throttle(perSecond: 10)
 
-    private static let enumerationQueue = DispatchQueue(label: "clearspace.scan.enumeration", qos: .userInitiated)
-    private static let hashQueue = DispatchQueue(label: "clearspace.scan.hash", qos: .userInitiated)
-    private static let contentQueue = DispatchQueue(label: "clearspace.scan.content", qos: .utility)
+    private static let enumerationQueue = DispatchQueue(label: "winnow.scan.enumeration", qos: .userInitiated)
+    private static let hashQueue = DispatchQueue(label: "winnow.scan.hash", qos: .userInitiated)
+    private static let contentQueue = DispatchQueue(label: "winnow.scan.content", qos: .utility)
 
     public init(request: ScanRequest, refresh: RefreshBase? = nil) {
         self.request = request

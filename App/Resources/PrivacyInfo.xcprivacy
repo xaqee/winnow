@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- ClearSpace collects nothing and tracks no one. These are the required-reason APIs it uses, all on this Mac. -->
+<!-- Winnow collects nothing and tracks no one. These are the required-reason APIs it uses, all on this Mac. -->
 <plist version="1.0">
 <dict>
 	<key>NSPrivacyTracking</key>

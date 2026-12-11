@@ -352,7 +352,7 @@ public enum SimilarityEvaluation {
 
     // MARK: Internals
 
-    static let workQueue = DispatchQueue(label: "ClearSpace.SimilarityEvaluation", qos: .utility)
+    static let workQueue = DispatchQueue(label: "Winnow.SimilarityEvaluation", qos: .utility)
 
     struct FileProbe: Sendable {
         var record: FileRecord?

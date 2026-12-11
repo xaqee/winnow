@@ -20,7 +20,7 @@ struct MenuBarView: View {
                 Muted("\(Fmt.bytes(model.trashWaitingSize)) from cleanups is in Trash")
             }
             Divider()
-            Button("Open Mac Cleaner") { open() }
+            Button("Open Winnow") { open() }
             Button("New Scan…") {
                 open()
                 model.beginNewScan()
@@ -36,11 +36,11 @@ struct MenuBarView: View {
             }
             .disabled(model.stage == .scanning)
             Divider()
-            Button("About Mac Cleaner") {
+            Button("About Winnow") {
                 openWindow(id: "about")
                 NSApp.activate()
             }
-            Button("Quit Mac Cleaner") { NSApp.terminate(nil) }
+            Button("Quit Winnow") { NSApp.terminate(nil) }
         }
         .buttonStyle(.borderless)
         .padding(14)

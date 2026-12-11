@@ -20,7 +20,7 @@ public final class ChangeMonitor: @unchecked Sendable {
     private let since: UInt64?
     private let latency: TimeInterval
     private let handler: @Sendable (Batch) -> Void
-    private let queue = DispatchQueue(label: "clearspace.changes", qos: .utility)
+    private let queue = DispatchQueue(label: "winnow.changes", qos: .utility)
     private let lock = NSLock()
     private var stream: FSEventStreamRef?
     /// The stream's `info`. FSEvents retains it for as long as the stream can call back, and it

@@ -2,5 +2,5 @@
 # Runs the engine test suite. Destructive tests run only inside generated fixture folders.
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
-cd "$ROOT/Packages/ClearSpaceKit"
+cd "$ROOT/Packages/WinnowKit"
 swift test "$@"

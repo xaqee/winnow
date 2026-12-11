@@ -9,7 +9,7 @@ final class Fixture {
     let root: String
 
     init() throws {
-        let base = NSTemporaryDirectory() + "ClearSpaceTests-" + UUID().uuidString
+        let base = NSTemporaryDirectory() + "WinnowTests-" + UUID().uuidString
         try FileManager.default.createDirectory(atPath: base, withIntermediateDirectories: true)
         root = FileStat.canonicalPath(base)!
     }

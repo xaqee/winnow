@@ -142,12 +142,12 @@
         }
       }
     },
-    "%@ free than on %@. Measured only while Mac Cleaner is open, so gaps are normal." : {
+    "%@ free than on %@. Measured only while Winnow is open, so gaps are normal." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@ free than on %2$@. Measured only while Mac Cleaner is open, so gaps are normal."
+            "value" : "%1$@ free than on %2$@. Measured only while Winnow is open, so gaps are normal."
           }
         }
       }
@@ -423,7 +423,7 @@
     "A history of each cleanup, so you can restore files that are still in Trash. It is kept for 90 days unless you choose otherwise." : {
 
     },
-    "A library managed by its app (such as Photos or Music). Mac Cleaner does not open it. Manage it from its own app." : {
+    "A library managed by its app (such as Photos or Music). Winnow does not open it. Manage it from its own app." : {
 
     },
     "A new scan shows what changed since then. It only reads." : {
@@ -438,7 +438,7 @@
     "About %@. They stay recoverable, and still use space, until you empty Trash." : {
 
     },
-    "About Mac Cleaner" : {
+    "About Winnow" : {
 
     },
     "Add %@ of %@ to plan" : {
@@ -511,7 +511,7 @@
     "Applications" : {
 
     },
-    "Apps and documents stored as packages are measured as one item. Mac Cleaner never removes files from inside them." : {
+    "Apps and documents stored as packages are measured as one item. Winnow never removes files from inside them." : {
 
     },
     "Apps and Xcode rebuild these when needed, at the cost of time or downloads." : {
@@ -583,7 +583,7 @@
     "Check Trash" : {
 
     },
-    "Checked while Mac Cleaner is open, including from the menu bar. Notifications only open the app; nothing is scanned or removed by itself." : {
+    "Checked while Winnow is open, including from the menu bar. Notifications only open the app; nothing is scanned or removed by itself." : {
 
     },
     "Checking each item again and moving it to Trash…" : {
@@ -595,7 +595,7 @@
     "Choose folders now and change them any time, or drop folders here. Full Disk Access is not needed." : {
 
     },
-    "Choose folders or drives for Mac Cleaner to analyze. Scanning only reads." : {
+    "Choose folders or drives for Winnow to analyze. Scanning only reads." : {
 
     },
     "Choose Folders…" : {
@@ -605,9 +605,6 @@
 
     },
     "Choose which sizes, ages and kinds are listed" : {
-
-    },
-    "Cleaner" : {
 
     },
     "Cleanup history" : {
@@ -728,6 +725,9 @@
 
     },
     "Disk Explorer" : {
+
+    },
+    "Disk Space Cleanup" : {
 
     },
     "Disk use by folder. The same values are listed in Disk Explorer." : {
@@ -851,6 +851,9 @@
 
     },
     "Free space over time" : {
+
+    },
+    "Free up space. Keep what matters." : {
 
     },
     "Free-space history" : {
@@ -1049,21 +1052,6 @@
     "Low on space" : {
 
     },
-    "Mac %@" : {
-
-    },
-    "Mac Cleaner" : {
-
-    },
-    "Mac Cleaner does not collect, share or sell any information about you. It has no accounts, analytics or advertising, and it sends nothing over the internet. Everything it reads and keeps stays on this Mac." : {
-
-    },
-    "Mac Cleaner Help" : {
-
-    },
-    "Mac Cleaner keeps its history and your corrections locally. File contents, paths and results are never uploaded." : {
-
-    },
     "macOS %lld.%lld%@" : {
       "localizations" : {
         "en" : {
@@ -1074,19 +1062,19 @@
         }
       }
     },
-    "macOS asks before Mac Cleaner can read your Desktop, Documents, Downloads or removable drives. You can change this in System Settings › Privacy & Security › Files and Folders. Full Disk Access is not needed." : {
+    "macOS asks before Winnow can read your Desktop, Documents, Downloads or removable drives. You can change this in System Settings › Privacy & Security › Files and Folders. Full Disk Access is not needed." : {
 
     },
     "macOS did not allow access to Trash. Use Put Back in Finder." : {
-
-    },
-    "macOS did not allow Mac Cleaner to open at login." : {
 
     },
     "macOS did not allow reading everything inside, so the size shown is a minimum." : {
 
     },
     "macOS did not allow this folder to be read, so its size is unknown." : {
+
+    },
+    "macOS did not allow Winnow to open at login." : {
 
     },
     "Mail and Messages" : {
@@ -1200,7 +1188,7 @@
     "No identical copies match “%@”." : {
 
     },
-    "No installed app has these names. They may be left from apps you removed, or belong to a helper or an app on a disconnected drive. Mac Cleaner only lists them; look in Finder before removing anything." : {
+    "No installed app has these names. They may be left from apps you removed, or belong to a helper or an app on a disconnected drive. Winnow only lists them; look in Finder before removing anything." : {
 
     },
     "No installers or archives in Downloads." : {
@@ -1278,10 +1266,10 @@
     "Nothing was found before the scan ended." : {
 
     },
-    "Notifications are off for Mac Cleaner" : {
+    "Notifications are off for Winnow" : {
 
     },
-    "Notifications are optional. They come from this Mac only and open Mac Cleaner when clicked." : {
+    "Notifications are optional. They come from this Mac only and open Winnow when clicked." : {
 
     },
     "of %@" : {
@@ -1309,7 +1297,7 @@
     "On this Mac" : {
 
     },
-    "Only %@ is free. Open Mac Cleaner to see what you could review. Nothing is removed for you." : {
+    "Only %@ is free. Open Winnow to see what you could review. Nothing is removed for you." : {
 
     },
     "Only files named exactly by %@ are listed. Shared containers and files other apps use stay. Registrations, licenses and background services are not restored if you put the app back." : {
@@ -1322,12 +1310,6 @@
 
     },
     "Open Login Items" : {
-
-    },
-    "Open Mac Cleaner" : {
-
-    },
-    "Open Mac Cleaner at login" : {
 
     },
     "Open Notification Settings" : {
@@ -1343,6 +1325,12 @@
 
     },
     "Open Trash in Finder" : {
+
+    },
+    "Open Winnow" : {
+
+    },
+    "Open Winnow at login" : {
 
     },
     "Opened %@" : {
@@ -1426,7 +1414,7 @@
     "Protected, not scanned" : {
 
     },
-    "Questions about privacy or Mac Cleaner? The support page opens in your web browser, where that site’s own privacy policy applies." : {
+    "Questions about privacy or Winnow? The support page opens in your web browser, where that site’s own privacy policy applies." : {
 
     },
     "Quick Look" : {
@@ -1435,7 +1423,7 @@
     "Quit %@" : {
 
     },
-    "Quit Mac Cleaner" : {
+    "Quit Winnow" : {
 
     },
     "Range" : {
@@ -1513,7 +1501,7 @@
     "Remove from Plan" : {
 
     },
-    "Remove virtual machines inside UTM, Parallels, VMware or Docker so they clean up after themselves. Mac Cleaner only lists them." : {
+    "Remove virtual machines inside UTM, Parallels, VMware or Docker so they clean up after themselves. Winnow only lists them." : {
 
     },
     "Restore" : {
@@ -1588,10 +1576,10 @@
     "Saved “%@”" : {
 
     },
-    "Saved results from %@, checked against the disk when Mac Cleaner opened." : {
+    "Saved results from %@, checked against the disk when Winnow opened." : {
 
     },
-    "Saved results let Mac Cleaner reopen your last scan. They hold names, sizes and fingerprints, never file contents." : {
+    "Saved results let Winnow reopen your last scan. They hold names, sizes and fingerprints, never file contents." : {
 
     },
     "Saved scan results" : {
@@ -1659,9 +1647,6 @@
     "See what fills your Mac, understand it in plain language, and choose what goes." : {
 
     },
-    "See what fills your Mac. Choose what goes." : {
-
-    },
     "Show" : {
 
     },
@@ -1677,10 +1662,10 @@
     "Show in Trash" : {
 
     },
-    "Show Mac Cleaner’s Data in Finder" : {
+    "Show storage in the menu bar" : {
 
     },
-    "Show storage in the menu bar" : {
+    "Show Winnow’s Data in Finder" : {
 
     },
     "Showing %@ · understood %@" : {
@@ -1735,6 +1720,9 @@
     "Sorted" : {
 
     },
+    "Source Code" : {
+
+    },
     "Space macOS can free on its own" : {
 
     },
@@ -1787,9 +1775,6 @@
 
     },
     "Stopping…" : {
-
-    },
-    "Storage & Cleanup" : {
 
     },
     "Stored on this Mac" : {
@@ -1916,16 +1901,16 @@
     "Warning level" : {
 
     },
-    "Welcome to Mac Cleaner" : {
+    "Welcome to Winnow" : {
 
     },
     "What fills your Mac, folder by folder" : {
 
     },
-    "What Mac Cleaner keeps on this Mac" : {
+    "What Winnow keeps on this Mac" : {
 
     },
-    "What Mac Cleaner reads" : {
+    "What Winnow reads" : {
 
     },
     "Where should we look?" : {
@@ -1937,13 +1922,28 @@
     "Why this label?" : {
 
     },
+    "Winnow" : {
+
+    },
+    "Winnow does not collect, share or sell any information about you. It has no accounts, analytics or advertising, and it sends nothing over the internet. Everything it reads and keeps stays on this Mac." : {
+
+    },
+    "Winnow Help" : {
+
+    },
+    "Winnow is an open-source project by Xaqee." : {
+
+    },
+    "Winnow keeps its history and your corrections locally. File contents, paths and results are never uploaded." : {
+
+    },
     "With app caches on, it also measures known cache and developer folders in your Library folder. The Applications screen lists your apps and the files they keep." : {
 
     },
     "With the items ticked below. You can put everything back from History while it is in Trash." : {
 
     },
-    "With the menu bar item on, Mac Cleaner starts quietly in the menu bar and keeps running when you close its window." : {
+    "With the menu bar item on, Winnow starts quietly in the menu bar and keeps running when you close its window." : {
 
     },
     "Xcode and developer tools" : {
@@ -1964,7 +1964,7 @@
     "You can put it back from History until Trash is emptied." : {
 
     },
-    "You will no longer be able to restore earlier cleanups from Mac Cleaner. Items stay in Trash until you empty it." : {
+    "You will no longer be able to restore earlier cleanups from Winnow. Items stay in Trash until you empty it." : {
 
     },
     "Your category corrections, free-space readings for the storage trend, and your settings." : {
@@ -1976,7 +1976,7 @@
     "Your last scan was %@" : {
 
     },
-    "Your last scan was %@. Open Mac Cleaner to refresh it." : {
+    "Your last scan was %@. Open Winnow to refresh it." : {
 
     },
     "Your results are ready to review." : {

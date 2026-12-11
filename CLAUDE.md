@@ -1,17 +1,18 @@
-# ClearSpace — contributor and agent instructions
+# Winnow — contributor and agent instructions
 
-Native macOS storage analyzer and conservative cleanup manager. It ships as **Mac Cleaner** (store name
-"Mac Cleaner: Storage & Cleanup"); ClearSpace is the internal code name, so user-facing text says Mac Cleaner. The architecture is in
-`docs/macOS_Storage_Cleaner_Market_Analysis_and_Architecture.md`; the UI reference is `docs/Guided.dc.html`.
+Native macOS storage analyzer and conservative cleanup manager, shipped as **Winnow** (App Store title
+"Winnow: Disk Space Cleanup", bundle ID `com.xaqee.winnow`). The architecture is in
+`docs/macOS_Storage_Cleaner_Market_Analysis_and_Architecture.md`; the UI reference is `docs/Guided.dc.html`. Both
+predate the rename and use the earlier working name ClearSpace.
 
 ## Layout
 
-- `Packages/ClearSpaceKit` — engine modules (Swift 6 language mode, macOS 26+):
+- `Packages/WinnowKit` — engine modules (Swift 6 language mode, macOS 26+):
   `Domain`, `FileAccess`, `ScanEngine`, `DuplicateEngine`, `ContentExtraction`, `Categorization`,
   `SemanticSimilarity`, `CleanupRules`, `CleanupPlanning`, `CleanupExecution`, `Persistence` (GRDB), `NativeIntegration`,
-  `LocalModel` (optional on-device model). Developer tool: `clearspace-similarity-eval`.
+  `LocalModel` (optional on-device model). Developer tool: `winnow-similarity-eval`.
 - `App/` — SwiftUI app. `AppModel` is the presentation model; `AppServices` is the composition root.
-- `project.yml` — XcodeGen spec. Regenerate `ClearSpace.xcodeproj` with `Scripts/generate-project.sh` after adding files.
+- `project.yml` — XcodeGen spec. Regenerate `Winnow.xcodeproj` with `Scripts/generate-project.sh` after adding files.
 
 ## Commands
 

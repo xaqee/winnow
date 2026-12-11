@@ -8,11 +8,11 @@ let engineTargets = [
 ]
 
 let package = Package(
-    name: "ClearSpaceKit",
+    name: "WinnowKit",
     platforms: [.macOS(.v26)],
     products: [
-        .library(name: "ClearSpaceKit", targets: engineTargets),
-        .executable(name: "clearspace-similarity-eval", targets: ["clearspace-similarity-eval"]),
+        .library(name: "WinnowKit", targets: engineTargets),
+        .executable(name: "winnow-similarity-eval", targets: ["winnow-similarity-eval"]),
     ],
     dependencies: [
         .package(url: "https://github.com/groue/GRDB.swift.git", exact: "7.11.1"),
@@ -41,9 +41,9 @@ let package = Package(
         .target(name: "LocalModel", dependencies: ["Domain"]),
         // Developer tool: measures similar-file thresholds against a labeled manifest. Read-only;
         // not part of the app.
-        .executableTarget(name: "clearspace-similarity-eval", dependencies: ["SemanticSimilarity", "Domain", "FileAccess"]),
+        .executableTarget(name: "winnow-similarity-eval", dependencies: ["SemanticSimilarity", "Domain", "FileAccess"]),
         .testTarget(
-            name: "ClearSpaceKitTests",
+            name: "WinnowKitTests",
             dependencies: engineTargets.map { .target(name: $0) }
         ),
     ],
