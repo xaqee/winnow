@@ -30,6 +30,9 @@ on-device only), UserNotifications, ServiceManagement (launch at login) and Char
   required-reason APIs used (UserDefaults CA92.1, file timestamps DDA9.1/3B52.1, disk space 85F4.1, system boot
   time 35F9.1). Review it whenever an API or dependency is added.
 - **Bundle identifier** is `com.xaqee.winnow`.
+- **App Sandbox** is off (`ENABLE_APP_SANDBOX: NO`), so Winnow ships outside the Mac App Store as a Developer ID signed,
+  notarized download. The hardened runtime stays on. A Mac App Store edition would need the sandbox back on, with
+  entitlements for the folders it reads.
 - **App name** is Winnow (`Winnow.app`); the App Store title is "Winnow: Disk Space Cleanup". The project, scheme,
   Swift module, `WinnowKit` package and Application Support folder use the same name.
 
