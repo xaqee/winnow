@@ -1,0 +1,1990 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    " · %@ left the plan" : {
+
+    },
+    " · %lld changed" : {
+
+    },
+    " · Changed %@" : {
+
+    },
+    " · incomplete" : {
+
+    },
+    " (folder)" : {
+
+    },
+    " (written on this Mac; it can be wrong)" : {
+
+    },
+    " and %@" : {
+
+    },
+    " and %lld more" : {
+
+    },
+    " Not available now: " : {
+
+    },
+    "·" : {
+
+    },
+    "“%@” will not be scanned or cleaned" : {
+
+    },
+    "%" : {
+
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %@ each" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ each"
+          }
+        }
+      }
+    },
+    "%@ · %lld unreadable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld unreadable"
+          }
+        }
+      }
+    },
+    "%@ · Modified %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · Modified %2$@"
+          }
+        }
+      }
+    },
+    "%@ %@, plus installers and archives in Downloads: %lld." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@, plus installers and archives in Downloads: %3$lld."
+          }
+        }
+      }
+    },
+    "%@ → %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ → %2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "%@ changed since this scan" : {
+
+    },
+    "%@ could not be read" : {
+
+    },
+    "%@ did not accept the request to quit. Quit it yourself, then try again." : {
+
+    },
+    "%@ differs: %@, versus %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ differs: %2$@, versus %3$@"
+          }
+        }
+      }
+    },
+    "%@ free now" : {
+
+    },
+    "%@ free now, %@ estimated after cleanup" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ free now, %2$@ estimated after cleanup"
+          }
+        }
+      }
+    },
+    "%@ free of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ free of %2$@"
+          }
+        }
+      }
+    },
+    "%@ free than on %@. Measured only while Mac Cleaner is open, so gaps are normal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ free than on %2$@. Measured only while Mac Cleaner is open, so gaps are normal."
+          }
+        }
+      }
+    },
+    "%@ from cleanups is in Trash" : {
+
+    },
+    "%@ from earlier cleanups is in Trash" : {
+
+    },
+    "%@ here" : {
+
+    },
+    "%@ in %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ in %2$@"
+          }
+        }
+      }
+    },
+    "%@ in all" : {
+
+    },
+    "%@ inside" : {
+
+    },
+    "%@ inside. Open it to see what takes the most space." : {
+
+    },
+    "%@ is almost full" : {
+
+    },
+    "%@ is in Trash. Your free space has not changed yet." : {
+
+    },
+    "%@ is no longer in Trash." : {
+
+    },
+    "%@ is open, so its files will be skipped." : {
+
+    },
+    "%@ is open. It is skipped while it runs." : {
+
+    },
+    "%@ is open. Its cache is skipped while it runs." : {
+
+    },
+    "%@ is outside the scanned folders" : {
+
+    },
+    "%@ is waiting in Trash" : {
+
+    },
+    "%@ less" : {
+
+    },
+    "%@ more" : {
+
+    },
+    "%@ more · %@ less" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ more · %2$@ less"
+          }
+        }
+      }
+    },
+    "%@ moved to Trash" : {
+
+    },
+    "%@ now. Estimate only." : {
+
+    },
+    "%@ of %@ files" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@ files"
+          }
+        }
+      }
+    },
+    "%@ of %@ files analyzed on this Mac." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@ files analyzed on this Mac."
+          }
+        }
+      }
+    },
+    "%@ of your cleanup is in Trash. Empty Trash in Finder to free the space." : {
+
+    },
+    "%@ on disk" : {
+
+    },
+    "%@ reviewed" : {
+
+    },
+    "%@ to compare. Never selected for you." : {
+
+    },
+    "%@ to review" : {
+
+    },
+    "%@ used" : {
+
+    },
+    "%@ you can review" : {
+
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, and is never treated as junk. All sizes are estimates." : {
+
+    },
+    "%@, checked byte for byte. One copy always stays." : {
+
+    },
+    "%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@, %3$@"
+          }
+        }
+      }
+    },
+    "%@. Groups overlap" : {
+
+    },
+    "%lld" : {
+
+    },
+    "%lld identical copies · %@ each" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld identical copies · %2$@ each"
+          }
+        }
+      }
+    },
+    "%lld in plan" : {
+
+    },
+    "%lld months" : {
+
+    },
+    "%lld of %lld reviewed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld reviewed"
+          }
+        }
+      }
+    },
+    "%lld percent" : {
+
+    },
+    "%lld percent free" : {
+
+    },
+    "%lld selected · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld selected · %2$@"
+          }
+        }
+      }
+    },
+    "%lld to confirm" : {
+
+    },
+    "%lld years" : {
+
+    },
+    "%lld%%" : {
+
+    },
+    "^[%lld app](inflect: true)" : {
+
+    },
+    "^[%lld file](inflect: true)" : {
+
+    },
+    "^[%lld finding](inflect: true)" : {
+
+    },
+    "^[%lld folder](inflect: true)" : {
+
+    },
+    "^[%lld group](inflect: true)" : {
+
+    },
+    "^[%lld item](inflect: true)" : {
+
+    },
+    "^[%lld Item](inflect: true)" : {
+
+    },
+    "^[%lld large or old file](inflect: true)" : {
+
+    },
+    "^[%lld location](inflect: true)" : {
+
+    },
+    "^[%lld match](inflect: true)" : {
+
+    },
+    "^[%lld pair](inflect: true)" : {
+
+    },
+    "^[%lld related item](inflect: true)" : {
+
+    },
+    "^[%lld row](inflect: true)" : {
+
+    },
+    "1 year" : {
+
+    },
+    "30 days" : {
+
+    },
+    "90 days" : {
+
+    },
+    "A category is only a label. It is never a reason to delete, and your files stay where they are." : {
+
+    },
+    "A different drive mounted here. Add it as its own location to scan it." : {
+
+    },
+    "A folder in ~/Library/Caches can be chosen only when an installed app has exactly its name, and is cleaned only while that app is closed. macOS manages its own caches, so those stay." : {
+
+    },
+    "A folder is listed only when its project file sits beside it (package.json, Package.swift, Podfile and so on). Source code and .git are never listed. Nothing is selected for you." : {
+
+    },
+    "A history of each cleanup, so you can restore files that are still in Trash. It is kept for 90 days unless you choose otherwise." : {
+
+    },
+    "A library managed by its app (such as Photos or Music). Mac Cleaner does not open it. Manage it from its own app." : {
+
+    },
+    "A new scan shows what changed since then. It only reads." : {
+
+    },
+    "A scan reads names, sizes, dates and file fingerprints. With “Understand what is inside files” on, it also reads the text in documents, recognizes text in screenshots and scanned pages, and compares pictures and videos, all on this Mac." : {
+
+    },
+    "About" : {
+
+    },
+    "About %@. They stay recoverable, and still use space, until you empty Trash." : {
+
+    },
+    "About Mac Cleaner" : {
+
+    },
+    "Add %@ of %@ to plan" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Add %1$@ of %2$@ to plan"
+          }
+        }
+      }
+    },
+    "Add %@ to plan" : {
+
+    },
+    "Add %lld Files to Plan" : {
+
+    },
+    "Add Excluded Folder" : {
+
+    },
+    "Add folder or drive" : {
+
+    },
+    "Add to Plan" : {
+
+    },
+    "Age alone does not mean a file is unused. Nothing here is selected for you." : {
+
+    },
+    "Also list older files" : {
+
+    },
+    "Analysis: %@, on this Mac. A similarity is never proof that files are interchangeable." : {
+
+    },
+    "Analyzing" : {
+
+    },
+    "Analyzing %lld%%" : {
+
+    },
+    "Another drive" : {
+
+    },
+    "App Caches" : {
+
+    },
+    "App caches and developer files" : {
+
+    },
+    "App Store" : {
+
+    },
+    "App%@" : {
+
+    },
+    "Appearance" : {
+
+    },
+    "Apple frameworks" : {
+
+    },
+    "Apple Intelligence (optional)" : {
+
+    },
+    "Apple silicon" : {
+
+    },
+    "Applications" : {
+
+    },
+    "Apps and documents stored as packages are measured as one item. Mac Cleaner never removes files from inside them." : {
+
+    },
+    "Apps and Xcode rebuild these when needed, at the cost of time or downloads." : {
+
+    },
+    "Apps rebuild these on demand, so removing them is a storage choice, not a repair." : {
+
+    },
+    "Apps rebuild these when needed" : {
+
+    },
+    "Archives, simulators and shared package stores stay protected. Rebuilding costs time or downloads." : {
+
+    },
+    "Asked %@ to quit. It may ask you to save first." : {
+
+    },
+    "Back" : {
+
+    },
+    "Back to Overview" : {
+
+    },
+    "Based on: %@." : {
+
+    },
+    "Big files you may have forgotten" : {
+
+    },
+    "Big files you may have forgotten. Age alone does not mean a file is unused." : {
+
+    },
+    "Both folders hold the same names in the same places, and every file was compared byte for byte. Before anything moves, each file is compared with its twin again; the folder goes last, once it is empty." : {
+
+    },
+    "Build folders and tool caches" : {
+
+    },
+    "Built In" : {
+
+    },
+    "Caches" : {
+
+    },
+    "Caches and developer files" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cannot be removed here" : {
+
+    },
+    "Category corrections" : {
+
+    },
+    "Change Folders…" : {
+
+    },
+    "Changed since %@" : {
+
+    },
+    "Changed your mind? Restore anything from History while it is in Trash." : {
+
+    },
+    "Changes to this policy" : {
+
+    },
+    "Check Trash" : {
+
+    },
+    "Checked while Mac Cleaner is open, including from the menu bar. Notifications only open the app; nothing is scanned or removed by itself." : {
+
+    },
+    "Checking each item again and moving it to Trash…" : {
+
+    },
+    "Choose an app to see what it keeps on this Mac." : {
+
+    },
+    "Choose folders now and change them any time, or drop folders here. Full Disk Access is not needed." : {
+
+    },
+    "Choose folders or drives for Mac Cleaner to analyze. Scanning only reads." : {
+
+    },
+    "Choose Folders…" : {
+
+    },
+    "Choose which copy stays" : {
+
+    },
+    "Choose which sizes, ages and kinds are listed" : {
+
+    },
+    "Cleaner" : {
+
+    },
+    "Cleanup history" : {
+
+    },
+    "Cleanup history could not be opened, so moving files is turned off. Restart the app to try again." : {
+
+    },
+    "Cleanup plan" : {
+
+    },
+    "Cleanups with anything still in Trash are kept until Trash is emptied, so they can be restored." : {
+
+    },
+    "Clear" : {
+
+    },
+    "Clear cleanup history?" : {
+
+    },
+    "Clear Corrections" : {
+
+    },
+    "Clear History" : {
+
+    },
+    "Clear History…" : {
+
+    },
+    "Clear Saved Results" : {
+
+    },
+    "Clear Search" : {
+
+    },
+    "Clearing history removes restore assistance. It does not empty Trash or change any files." : {
+
+    },
+    "Compared folder by folder in the locations both scans covered. Small files are summarized, so small changes are not listed." : {
+
+    },
+    "Comparing pictures, documents and videos on this Mac…" : {
+
+    },
+    "Complete" : {
+
+    },
+    "Confirmed" : {
+
+    },
+    "Contact" : {
+
+    },
+    "Contact Support" : {
+
+    },
+    "Content understanding is off" : {
+
+    },
+    "Content understanding progress" : {
+
+    },
+    "Content understanding sorts files into categories and finds similar files. It runs on this Mac and never uploads anything." : {
+
+    },
+    "Continue" : {
+
+    },
+    "Copied the path" : {
+
+    },
+    "Copies are on %@. One copy stays on each drive unless you tick it." : {
+
+    },
+    "Copy Original Path" : {
+
+    },
+    "Copy Path" : {
+
+    },
+    "Correct" : {
+
+    },
+    "Could not be read" : {
+
+    },
+    "Could not turn off opening at login." : {
+
+    },
+    "Could not understand “%@”. Try words like “receipts from 2024”." : {
+
+    },
+    "Credits" : {
+
+    },
+    "CSV (spreadsheet)" : {
+
+    },
+    "Data" : {
+
+    },
+    "Data in %@" : {
+
+    },
+    "Date" : {
+
+    },
+    "Date Modified" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Describe what you are looking for, like “receipts from 2024”" : {
+
+    },
+    "Developer" : {
+
+    },
+    "Disk Explorer" : {
+
+    },
+    "Disk use by folder. The same values are listed in Disk Explorer." : {
+
+    },
+    "Document" : {
+
+    },
+    "Done" : {
+
+    },
+    "Drive" : {
+
+    },
+    "Drop folders or drives to scan them." : {
+
+    },
+    "Drop folders to scan them" : {
+
+    },
+    "Dropped" : {
+
+    },
+    "Each scan looks for" : {
+
+    },
+    "Edited version" : {
+
+    },
+    "Edited, resized or re-saved copies. Compare each pair before choosing." : {
+
+    },
+    "Effective %@" : {
+
+    },
+    "Enables sorting and similar-file checks. Runs on this Mac." : {
+
+    },
+    "Every byte was compared, and the copy you keep is checked again before anything moves." : {
+
+    },
+    "Everyday" : {
+
+    },
+    "Everything here has been handled." : {
+
+    },
+    "Everything you move to Trash appears here, so you can put it back while it is still in Trash." : {
+
+    },
+    "Excluded folders are never scanned and never cleaned, by any route." : {
+
+    },
+    "Exclusions" : {
+
+    },
+    "Export Findings" : {
+
+    },
+    "Export Findings…" : {
+
+    },
+    "Export…" : {
+
+    },
+    "Exports" : {
+
+    },
+    "Exports are written only where you choose. Nothing is uploaded." : {
+
+    },
+    "Exports of findings or history are saved only where you choose. Full paths are left out unless you include them." : {
+
+    },
+    "File" : {
+
+    },
+    "Files" : {
+
+    },
+    "Files changed since this scan" : {
+
+    },
+    "Files in this folder changed since the scan. Refresh to compare again." : {
+
+    },
+    "Files under 512 KB, grouped to keep the map readable." : {
+
+    },
+    "Finish Review" : {
+
+    },
+    "Finished understanding contents" : {
+
+    },
+    "Finishing the current step safely." : {
+
+    },
+    "Finishing up…" : {
+
+    },
+    "First scan" : {
+
+    },
+    "Folder" : {
+
+    },
+    "Format" : {
+
+    },
+    "free" : {
+
+    },
+    "Free" : {
+
+    },
+    "Free after cleanup" : {
+
+    },
+    "Free space on %@" : {
+
+    },
+    "Free space over time" : {
+
+    },
+    "Free-space history" : {
+
+    },
+    "From %@ to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "From %1$@ to %2$@"
+          }
+        }
+      }
+    },
+    "GB free" : {
+
+    },
+    "General" : {
+
+    },
+    "Getting ready…" : {
+
+    },
+    "Go" : {
+
+    },
+    "Gone · %@" : {
+
+    },
+    "GRDB.swift" : {
+
+    },
+    "Grew" : {
+
+    },
+    "Help" : {
+
+    },
+    "Hide cleanup plan" : {
+
+    },
+    "Hide Cleanup Plan" : {
+
+    },
+    "History" : {
+
+    },
+    "How this was found" : {
+
+    },
+    "Identical copies" : {
+
+    },
+    "Identical Copies" : {
+
+    },
+    "If this policy changes, the new version comes with an app update and shows a new effective date." : {
+
+    },
+    "In plan" : {
+
+    },
+    "In progress…" : {
+
+    },
+    "In Trash" : {
+
+    },
+    "Include" : {
+
+    },
+    "Include %@" : {
+
+    },
+    "Include app caches and developer files" : {
+
+    },
+    "Include app caches and developer files in a scan to measure Xcode data." : {
+
+    },
+    "Include full folder paths" : {
+
+    },
+    "Installed Apps" : {
+
+    },
+    "Installers and Archives" : {
+
+    },
+    "Installers are usually safe to remove once the app is installed. Check archives were extracted first." : {
+
+    },
+    "iPhone and iPad backups" : {
+
+    },
+    "It never opens Mail, Messages or Safari data, app containers, the iCloud Drive and cloud storage folders in your Library, or Photos and Music libraries." : {
+
+    },
+    "It still uses disk space until you empty Trash in Finder." : {
+
+    },
+    "JSON" : {
+
+    },
+    "Jump to" : {
+
+    },
+    "Keep cleanup history for" : {
+
+    },
+    "Keep Reviewing" : {
+
+    },
+    "Keep this copy" : {
+
+    },
+    "Keep this folder" : {
+
+    },
+    "Kind" : {
+
+    },
+    "Kinds" : {
+
+    },
+    "Known cache locations and app-named caches in ~/Library, measured by reviewed rules" : {
+
+    },
+    "Known cache locations in ~/Library, measured by reviewed rules" : {
+
+    },
+    "Labels made on this Mac" : {
+
+    },
+    "Large and Old" : {
+
+    },
+    "Large and old files" : {
+
+    },
+    "Large Files" : {
+
+    },
+    "Last changed %@" : {
+
+    },
+    "Last changed %@." : {
+
+    },
+    "Last changed at an unknown time." : {
+
+    },
+    "Last opened unknown" : {
+
+    },
+    "Last scan %@" : {
+
+    },
+    "Leftovers" : {
+
+    },
+    "License" : {
+
+    },
+    "Likely the same" : {
+
+    },
+    "Likely the same video" : {
+
+    },
+    "List files over" : {
+
+    },
+    "Listing files %@." : {
+
+    },
+    "Local Time Machine snapshots, iCloud copies and system caches. macOS removes them when space is needed." : {
+
+    },
+    "Look at installed apps again" : {
+
+    },
+    "Look-alikes, compared side by side" : {
+
+    },
+    "Looking at your apps" : {
+
+    },
+    "Looking through %@" : {
+
+    },
+    "Low" : {
+
+    },
+    "Low on space" : {
+
+    },
+    "Mac %@" : {
+
+    },
+    "Mac Cleaner" : {
+
+    },
+    "Mac Cleaner does not collect, share or sell any information about you. It has no accounts, analytics or advertising, and it sends nothing over the internet. Everything it reads and keeps stays on this Mac." : {
+
+    },
+    "Mac Cleaner Help" : {
+
+    },
+    "Mac Cleaner keeps its history and your corrections locally. File contents, paths and results are never uploaded." : {
+
+    },
+    "macOS %lld.%lld%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "macOS %1$lld.%2$lld%3$@"
+          }
+        }
+      }
+    },
+    "macOS asks before Mac Cleaner can read your Desktop, Documents, Downloads or removable drives. You can change this in System Settings › Privacy & Security › Files and Folders. Full Disk Access is not needed." : {
+
+    },
+    "macOS did not allow access to Trash. Use Put Back in Finder." : {
+
+    },
+    "macOS did not allow Mac Cleaner to open at login." : {
+
+    },
+    "macOS did not allow reading everything inside, so the size shown is a minimum." : {
+
+    },
+    "macOS did not allow this folder to be read, so its size is unknown." : {
+
+    },
+    "Mail and Messages" : {
+
+    },
+    "Mail and Messages attachments" : {
+
+    },
+    "Managed elsewhere" : {
+
+    },
+    "Managed library" : {
+
+    },
+    "May hold documents, libraries or account data. Never chosen for you." : {
+
+    },
+    "Media" : {
+
+    },
+    "MIT License · © 2015–2025 Gwendal Roué" : {
+
+    },
+    "Modified" : {
+
+    },
+    "More" : {
+
+    },
+    "Move %@ to Trash" : {
+
+    },
+    "Move %@ to Trash?" : {
+
+    },
+    "Move to Trash" : {
+
+    },
+    "Name" : {
+
+    },
+    "Never opened. Use Optimize Mac Storage in Photos, or the app’s own tools, to make them smaller." : {
+
+    },
+    "Never Scan “%@”" : {
+
+    },
+    "New · %@" : {
+
+    },
+    "New Scan" : {
+
+    },
+    "New Scan…" : {
+
+    },
+    "Next Group" : {
+
+    },
+    "Next Pair" : {
+
+    },
+    "Next scan covers" : {
+
+    },
+    "No app caches found in known locations." : {
+
+    },
+    "No apps from other developers in Applications." : {
+
+    },
+    "No apps match “%@”." : {
+
+    },
+    "No build or dependency folders over 1 MB in the scanned folders. Add your projects folder to a scan to look there." : {
+
+    },
+    "No caches found in ~/Library/Caches." : {
+
+    },
+    "No cleanups match “%@”." : {
+
+    },
+    "No cleanups yet" : {
+
+    },
+    "No developer storage found in known locations." : {
+
+    },
+    "No files %@." : {
+
+    },
+    "No files match “%@”." : {
+
+    },
+    "No files with identical contents." : {
+
+    },
+    "No folder copies left" : {
+
+    },
+    "No folder copies match “%@”." : {
+
+    },
+    "No folders chosen yet." : {
+
+    },
+    "No identical copies left" : {
+
+    },
+    "No identical copies match “%@”." : {
+
+    },
+    "No installed app has these names. They may be left from apps you removed, or belong to a helper or an app on a disconnected drive. Mac Cleaner only lists them; look in Finder before removing anything." : {
+
+    },
+    "No installers or archives in Downloads." : {
+
+    },
+    "No matches" : {
+
+    },
+    "No similar files left" : {
+
+    },
+    "No similar files match “%@”." : {
+
+    },
+    "Not allowed" : {
+
+    },
+    "Not Correct" : {
+
+    },
+    "Not found" : {
+
+    },
+    "Not included in this scan." : {
+
+    },
+    "Not measured" : {
+
+    },
+    "Not measured: macOS protects them. In Finder, select your device and choose Manage Backups." : {
+
+    },
+    "Not moved" : {
+
+    },
+    "Not reviewed" : {
+
+    },
+    "Not scanned" : {
+
+    },
+    "Not scanned, to keep them private. Manage them in Storage settings or in each app." : {
+
+    },
+    "Nothing chosen yet. Items appear here as you review them." : {
+
+    },
+    "Nothing found" : {
+
+    },
+    "Nothing here matches “%@”." : {
+
+    },
+    "Nothing here needs comparing." : {
+
+    },
+    "Nothing in this category matches “%@”." : {
+
+    },
+    "Nothing in this category." : {
+
+    },
+    "Nothing inside, or it could not be read." : {
+
+    },
+    "Nothing left behind by removed apps." : {
+
+    },
+    "Nothing matches “%@”." : {
+
+    },
+    "Nothing on your Mac was changed. You choose what to clean up next." : {
+
+    },
+    "Nothing was found before the scan ended." : {
+
+    },
+    "Notifications are off for Mac Cleaner" : {
+
+    },
+    "Notifications are optional. They come from this Mac only and open Mac Cleaner when clicked." : {
+
+    },
+    "of %@" : {
+
+    },
+    "of %@ · %@ used" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "of %1$@ · %2$@ used"
+          }
+        }
+      }
+    },
+    "Off" : {
+
+    },
+    "Off unless you turn on “Use Apple Intelligence on this Mac”. Then the search phrases you type, the names of the scanned locations, and a file’s name and label evidence when you ask about a label are handled by Apple’s on-device model." : {
+
+    },
+    "Off: file names and the scanned location’s name only. Paths can reveal personal details, so check before sharing." : {
+
+    },
+    "On this Mac" : {
+
+    },
+    "Only %@ is free. Open Mac Cleaner to see what you could review. Nothing is removed for you." : {
+
+    },
+    "Only files named exactly by %@ are listed. Shared containers and files other apps use stay. Registrations, licenses and background services are not restored if you put the app back." : {
+
+    },
+    "Only the folders and drives you choose to scan. At first these are Desktop, Documents, Downloads, Pictures, Movies and Music in your home folder; you can turn any of them off or add others." : {
+
+    },
+    "Open" : {
+
+    },
+    "Open Login Items" : {
+
+    },
+    "Open Mac Cleaner" : {
+
+    },
+    "Open Mac Cleaner at login" : {
+
+    },
+    "Open Notification Settings" : {
+
+    },
+    "Open Privacy Settings" : {
+
+    },
+    "Open source" : {
+
+    },
+    "Open Storage Settings" : {
+
+    },
+    "Open Trash in Finder" : {
+
+    },
+    "Opened %@" : {
+
+    },
+    "Opening your last scan and checking it against the disk…" : {
+
+    },
+    "Opens this folder" : {
+
+    },
+    "Outside the scan" : {
+
+    },
+    "Over" : {
+
+    },
+    "Overview" : {
+
+    },
+    "Package (opened as one item)" : {
+
+    },
+    "Partly in Trash" : {
+
+    },
+    "Partly restored" : {
+
+    },
+    "Partly unreadable" : {
+
+    },
+    "Pause" : {
+
+    },
+    "Paused" : {
+
+    },
+    "Permissions and notifications" : {
+
+    },
+    "Photos and Music libraries" : {
+
+    },
+    "Picture" : {
+
+    },
+    "Plan" : {
+
+    },
+    "Plan · %lld" : {
+
+    },
+    "Play intro animation at launch" : {
+
+    },
+    "Preparing the folders you chose." : {
+
+    },
+    "Presets" : {
+
+    },
+    "Previous" : {
+
+    },
+    "Privacy" : {
+
+    },
+    "Privacy Policy" : {
+
+    },
+    "Project build folders" : {
+
+    },
+    "Project changed %@" : {
+
+    },
+    "Protected" : {
+
+    },
+    "Protected, not scanned" : {
+
+    },
+    "Questions about privacy or Mac Cleaner? The support page opens in your web browser, where that site’s own privacy policy applies." : {
+
+    },
+    "Quick Look" : {
+
+    },
+    "Quit %@" : {
+
+    },
+    "Quit Mac Cleaner" : {
+
+    },
+    "Range" : {
+
+    },
+    "Read-only. Nothing is being changed" : {
+
+    },
+    "Read-only. You can stop at any time and review what was found so far." : {
+
+    },
+    "Reading app names and sizes in Applications. Apps are never opened." : {
+
+    },
+    "Ready for a fresh scan" : {
+
+    },
+    "Ready to scan" : {
+
+    },
+    "Ready when you are" : {
+
+    },
+    "Rebuilding costs time or internet. It is a storage choice, not a repair." : {
+
+    },
+    "Recovery" : {
+
+    },
+    "Refresh" : {
+
+    },
+    "Refresh reads only the changed folders again. Everything else is kept." : {
+
+    },
+    "Refreshed changed folders" : {
+
+    },
+    "Refreshing changed folders" : {
+
+    },
+    "Related documents" : {
+
+    },
+    "Related files" : {
+
+    },
+    "Related, not a copy" : {
+
+    },
+    "Remind me to scan" : {
+
+    },
+    "Reminders" : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove %@ from plan" : {
+
+    },
+    "Remove %lld Files from Plan" : {
+
+    },
+    "Remove apps with the files they keep" : {
+
+    },
+    "Remove Excluded Folder" : {
+
+    },
+    "Remove from plan" : {
+
+    },
+    "Remove from Plan" : {
+
+    },
+    "Remove virtual machines inside UTM, Parallels, VMware or Docker so they clean up after themselves. Mac Cleaner only lists them." : {
+
+    },
+    "Restore" : {
+
+    },
+    "Restore anything still in Trash" : {
+
+    },
+    "Restore Defaults" : {
+
+    },
+    "Restored" : {
+
+    },
+    "Restored %@" : {
+
+    },
+    "Restoring never replaces a file. If the original place is taken, you choose another folder. After Trash is emptied, items cannot be restored." : {
+
+    },
+    "Results appear here as the scan finds them." : {
+
+    },
+    "Results are kept only while the app is open. Scan again to see what fills your Mac and choose what goes." : {
+
+    },
+    "Results cover only what was scanned before you stopped." : {
+
+    },
+    "Resume" : {
+
+    },
+    "Reveal in Finder" : {
+
+    },
+    "Review" : {
+
+    },
+    "Review Plan" : {
+
+    },
+    "Review Plan…" : {
+
+    },
+    "Review the cleanup plan" : {
+
+    },
+    "Reviewed" : {
+
+    },
+    "Rules" : {
+
+    },
+    "Safety" : {
+
+    },
+    "Same document, saved twice" : {
+
+    },
+    "Save" : {
+
+    },
+    "Save Current Choices…" : {
+
+    },
+    "Save Preset" : {
+
+    },
+    "Saved" : {
+
+    },
+    "Saved “%@”" : {
+
+    },
+    "Saved results from %@, checked against the disk when Mac Cleaner opened." : {
+
+    },
+    "Saved results let Mac Cleaner reopen your last scan. They hold names, sizes and fingerprints, never file contents." : {
+
+    },
+    "Saved scan results" : {
+
+    },
+    "Saved scan results cleared. Current results stay until you quit." : {
+
+    },
+    "Saves the chosen folders and switches, not any results." : {
+
+    },
+    "Scan complete" : {
+
+    },
+    "Scan Now" : {
+
+    },
+    "Scan progress" : {
+
+    },
+    "Scan stopped" : {
+
+    },
+    "Scan with Preset" : {
+
+    },
+    "scanned" : {
+
+    },
+    "Scanned %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Scanned %1$@ %2$@"
+          }
+        }
+      }
+    },
+    "Scanning · Step %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Scanning · Step %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Scanning your Mac" : {
+
+    },
+    "Scanning…" : {
+
+    },
+    "Screenshots, receipts, installers and more. Labels only, never a reason to delete." : {
+
+    },
+    "Search names and folders" : {
+
+    },
+    "See Results" : {
+
+    },
+    "See what fills your Mac, understand it in plain language, and choose what goes." : {
+
+    },
+    "See what fills your Mac. Choose what goes." : {
+
+    },
+    "Show" : {
+
+    },
+    "Show cleanup plan" : {
+
+    },
+    "Show Cleanup Plan" : {
+
+    },
+    "Show in Finder" : {
+
+    },
+    "Show in Trash" : {
+
+    },
+    "Show Mac Cleaner’s Data in Finder" : {
+
+    },
+    "Show storage in the menu bar" : {
+
+    },
+    "Showing %@ · understood %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Showing %1$@ · understood %2$@"
+          }
+        }
+      }
+    },
+    "Shows details" : {
+
+    },
+    "Shrank" : {
+
+    },
+    "Similar files" : {
+
+    },
+    "Similar Files" : {
+
+    },
+    "Similar pictures" : {
+
+    },
+    "Size" : {
+
+    },
+    "Size alone is not a reason to remove a file" : {
+
+    },
+    "Skipped" : {
+
+    },
+    "Smaller files, grouped" : {
+
+    },
+    "Smart Categories" : {
+
+    },
+    "Some folders need your permission. macOS asks the first time; you can change it in Privacy & Security." : {
+
+    },
+    "Sort by" : {
+
+    },
+    "Sort by %@" : {
+
+    },
+    "Sorted" : {
+
+    },
+    "Space macOS can free on its own" : {
+
+    },
+    "Space we could not see" : {
+
+    },
+    "SQLite toolkit that keeps history and corrections on this Mac" : {
+
+    },
+    "Start Scan" : {
+
+    },
+    "Starting. Press any key to skip." : {
+
+    },
+    "Starts after the scan" : {
+
+    },
+    "Stays" : {
+
+    },
+    "Step %lld of 2" : {
+
+    },
+    "Still comparing contents" : {
+
+    },
+    "Still reading contents on this Mac (%lld%%). Categories from names and file types are shown until it finishes." : {
+
+    },
+    "Stop" : {
+
+    },
+    "Stop Scan" : {
+
+    },
+    "Stopped" : {
+
+    },
+    "Stopped · %@" : {
+
+    },
+    "Stopped early" : {
+
+    },
+    "Stopping" : {
+
+    },
+    "Stopping keeps everything found so far." : {
+
+    },
+    "Stopping…" : {
+
+    },
+    "Storage & Cleanup" : {
+
+    },
+    "Stored on this Mac" : {
+
+    },
+    "Support" : {
+
+    },
+    "System Caches" : {
+
+    },
+    "System files, apps, other users and folders you did not choose. macOS manages much of this space. It is never treated as junk." : {
+
+    },
+    "The contents match, but Finder tags or other details differ between copies. Nothing is selected for you." : {
+
+    },
+    "The original place for %@ is taken or missing. Choose where to put it. Nothing will be replaced." : {
+
+    },
+    "The results of your last scan (names, sizes and fingerprints, never file contents), so it can reopen them." : {
+
+    },
+    "The safest place to start: every byte was compared and one copy always stays." : {
+
+    },
+    "The scan was stopped early, so these results are incomplete." : {
+
+    },
+    "They are not sent to Apple or anyone else, and the model cannot open or change files." : {
+
+    },
+    "This Mac" : {
+
+    },
+    "Time for a storage check" : {
+
+    },
+    "Today" : {
+
+    },
+    "Trash emptied" : {
+
+    },
+    "Treemap of %@. The list below has the same values." : {
+
+    },
+    "Turn on “Understand what is inside files” and scan again to find edited, resized or re-saved copies. It runs on this Mac." : {
+
+    },
+    "Turn on content understanding to find look-alikes." : {
+
+    },
+    "Turned off for the next scan. Choose Change Folders… to turn it on." : {
+
+    },
+    "Two versions of a document" : {
+
+    },
+    "Unchanged for" : {
+
+    },
+    "Understand what is inside files" : {
+
+    },
+    "Understanding contents" : {
+
+    },
+    "Understands search phrases like “receipts from 2024” and explains labels in a sentence. Runs only on this Mac’s built-in model, never online. It never decides what to delete." : {
+
+    },
+    "Undo" : {
+
+    },
+    "Use Apple Intelligence on this Mac" : {
+
+    },
+    "Use dark appearance" : {
+
+    },
+    "Use light appearance" : {
+
+    },
+    "Verified identical" : {
+
+    },
+    "Version %@" : {
+
+    },
+    "Version %@ (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Version %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "Video" : {
+
+    },
+    "View History" : {
+
+    },
+    "Virtual machine disks" : {
+
+    },
+    "Waiting" : {
+
+    },
+    "Waiting for your approval" : {
+
+    },
+    "Warn below" : {
+
+    },
+    "Warn below %@" : {
+
+    },
+    "Warn me when free space is low" : {
+
+    },
+    "Warning level" : {
+
+    },
+    "Welcome to Mac Cleaner" : {
+
+    },
+    "What fills your Mac, folder by folder" : {
+
+    },
+    "What Mac Cleaner keeps on this Mac" : {
+
+    },
+    "What Mac Cleaner reads" : {
+
+    },
+    "Where should we look?" : {
+
+    },
+    "Whole Folders · %lld" : {
+
+    },
+    "Why this label?" : {
+
+    },
+    "With app caches on, it also measures known cache and developer folders in your Library folder. The Applications screen lists your apps and the files they keep." : {
+
+    },
+    "With the items ticked below. You can put everything back from History while it is in Trash." : {
+
+    },
+    "With the menu bar item on, Mac Cleaner starts quietly in the menu bar and keeps running when you close its window." : {
+
+    },
+    "Xcode and developer tools" : {
+
+    },
+    "Xcode data and project build folders are under Developer" : {
+
+    },
+    "Yesterday" : {
+
+    },
+    "You can clear history, corrections, saved results and free-space readings in Settings › Data." : {
+
+    },
+    "You can look at results now. Understanding contents continues in the background." : {
+
+    },
+    "You can put it back from History until Trash is emptied." : {
+
+    },
+    "You will no longer be able to restore earlier cleanups from Mac Cleaner. Items stay in Trash until you empty it." : {
+
+    },
+    "Your category corrections, free-space readings for the storage trend, and your settings." : {
+
+    },
+    "Your decision" : {
+
+    },
+    "Your last scan was %@" : {
+
+    },
+    "Your last scan was %@. Open Mac Cleaner to refresh it." : {
+
+    },
+    "Your results are ready to review." : {
+
+    },
+    "Your scanned locations. Sizes are the space used on disk." : {
+
+    }
+  },
+  "version" : "1.0"
+}
