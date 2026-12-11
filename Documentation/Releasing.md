@@ -61,3 +61,5 @@ The secrets are written to a temporary keychain that the workflow deletes when i
   certificate was available. Expect to check the first signed run closely.
 - **The unsigned path** was checked locally on macOS 27.2.1: an ad-hoc Release build, the disk image, and its
   contents. Its first run on GitHub's runner is still to come.
+
+  Xaqee
