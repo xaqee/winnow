@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Mac App Store requires App Sandbox. Hardened runtime stays on via the project setting.
+	     Standard folders use the matching sandbox entitlements; Desktop, Documents, Library and
+	     a few home-relative tool caches use temporary exceptions until a bookmark-based access
+	     model covers them. This still does not grant root access or bypass TCC, SIP or POSIX. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<key>com.apple.security.files.downloads.read-write</key>
+	<true/>
+	<key>com.apple.security.assets.pictures.read-write</key>
+	<true/>
+	<key>com.apple.security.assets.music.read-write</key>
+	<true/>
+	<key>com.apple.security.assets.movies.read-write</key>
+	<true/>
+	<key>com.apple.security.temporary-exception.files.home-relative-path.read-write</key>
+	<array>
+		<string>/Desktop/</string>
+		<string>/Documents/</string>
+		<string>/Library/</string>
+		<string>/.Trash/</string>
+		<string>/.npm/</string>
+		<string>/.gradle/</string>
+	</array>
+</dict>
+</plist>

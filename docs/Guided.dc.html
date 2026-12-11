@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ClearSpace B Guided</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="clearspace-base.css">
+<script src="clearspace-core.js"></script>
+<script src="guided-pro.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.app.light{--bg:#fff;--cv:#f6f7f8;--bg2:#fbfbfc;--side:#eef0f2;--tx:#16191d;--tx2:#454b53;--tx3:#5e656e;--line:rgba(16,24,32,.1);--acc:#0b6e62;--sel:rgba(11,110,98,.11);--okbg:#e0f3ec;--ok:#0d6249;--trbg:#ddefeb;--trtx:#075449;--card:0 1px 2px rgba(16,24,32,.05)}
+.app.dark{--bg:#1d2125;--cv:#15181b;--bg2:#191c20;--side:#1a1e22;--tx:#f2f4f6;--tx2:#c6ccd3;--tx3:#a0a8b1;--line:rgba(255,255,255,.1);--acc:#3fcdb8;--acct:#03231e;--sel:rgba(63,205,184,.15);--okbg:rgba(63,205,184,.14);--ok:#7fe3d0;--trbg:rgba(63,205,184,.14);--trtx:#9eeadf;--card:0 1px 2px rgba(0,0,0,.3)}
+.app{--c1:#2563c9;--c2:#a16207;--c3:#be3a6e;--c4:#007e9e;--c5:#c2410c;--c6:#8b5cc7;--c7:#4b7a32;font-variant-numeric:tabular-nums;letter-spacing:-.003em}
+.main{background:var(--cv)}
+.side{width:224px;padding:50px 10px 10px;gap:1px}
+.brand{display:flex;align-items:center;gap:9px;padding:2px 10px 14px}
+.mark{width:28px;height:28px;border-radius:7px;background:linear-gradient(160deg,#17a08e,#07564d);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3)}
+.nav{min-height:30px;border-radius:6px}.nav.on{font-weight:600}
+.nav .tick{margin-left:auto;color:var(--ok);width:14px;height:14px}
+.volc{margin:8px 2px 2px;padding:10px;border-radius:9px;background:var(--hov);display:flex;flex-direction:column;gap:6px}
+.volc .prog{height:5px}
+.tb{background:var(--bg);height:54px;gap:6px}
+.tb h1{font-size:14px;font-weight:650;line-height:1.2}.tbsub{font-size:11px;color:var(--tx3)}
+.scr{max-width:900px;margin:0 auto;padding:22px 26px 34px;display:flex;flex-direction:column;gap:14px;animation:rise .22s ease-out}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:var(--card)}
+.pad{padding:16px 18px}
+.h2{font-size:13px;font-weight:650}
+.lbl{font-size:11px;font-weight:600;color:var(--tx3)}
+.num{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:18px}
+.bar{height:14px;border-radius:4px;gap:2px;background:transparent}.bar span:first-child{border-radius:4px 0 0 4px}.bar span:last-child{border-radius:0 4px 4px 0}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px}
+.leg button{display:flex;align-items:center;gap:5px;min-height:24px;border:0;background:none;padding:0;font-size:12px;color:var(--tx2);cursor:default}
+.leg button:hover{color:var(--tx)}
+.dot{width:9px;height:9px;border-radius:3px;display:block;flex:none}
+.nextc{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 18px;background:var(--bg);border:1px solid var(--acc);border-radius:12px}
+.rnd{width:36px;height:36px;border-radius:10px;background:var(--trbg);color:var(--trtx);display:flex;align-items:center;justify-content:center;flex:none}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px}
+.area{display:flex;gap:12px;align-items:flex-start;width:100%;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:var(--card);text-align:left;cursor:default;transition:border-color .15s,transform .15s}
+.area:hover{border-color:var(--acc)}.area:active{transform:scale(.995)}
+.split{display:flex;min-height:100%}
+.queue{width:232px;flex:none;border-right:1px solid var(--line);background:var(--bg2);padding:14px 8px;display:flex;flex-direction:column;gap:2px}
+.qhd{padding:0 8px 10px;display:flex;flex-direction:column;gap:6px}.qhd .prog{height:4px}
+.qrow{display:flex;gap:8px;align-items:center;width:100%;min-height:44px;padding:6px 8px;border:0;border-radius:7px;background:transparent;text-align:left;cursor:default}
+.qrow:hover{background:var(--hov)}.qrow.on{background:var(--sel)}
+.qdot{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--tx3);flex:none;display:block}
+.qok{width:14px;height:14px;color:var(--ok);flex:none}
+.detail{flex:1;min-width:0}
+.copy{display:flex;align-items:center;gap:11px;min-height:58px;padding:9px 16px;border-bottom:1px solid var(--line);width:100%}
+.copy:last-child{border-bottom:0}.copy.keep{background:var(--okbg)}
+.foot{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:8px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-width:0}
+.opt.on{border-color:var(--acc);background:var(--sel)}
+.opt input{margin-top:1px}
+.difh{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);font-size:11px;font-weight:600;color:var(--tx3)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.thumb{aspect-ratio:16/8.5;border-radius:9px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px}
+.cat{display:flex;gap:10px;align-items:center;padding:11px 12px;background:var(--bg);border:1px solid var(--line);border-radius:11px;text-align:left;cursor:default;min-width:0}
+.cat:hover{border-color:var(--acc)}.cat.on{border-color:var(--acc);background:var(--sel)}
+.row{display:flex;gap:11px;align-items:center;min-height:56px;padding:9px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.tray{width:286px;flex:none;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;animation:slide .2s ease-out}
+.trayb{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.trayf{padding:12px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.mtr{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px}
+.mtr span{display:block}
+.tl{display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--tx2)}
+.tl span{display:flex;gap:8px;align-items:center}
+.tl i{width:18px;height:18px;border-radius:50%;background:var(--hov);font-style:normal;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.onb{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:52px 24px 24px;background:var(--cv);animation:rise .25s ease-out}
+.onbc{width:520px;max-width:100%;display:flex;flex-direction:column;gap:16px}
+.ttl{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:pretty}
+.prom{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.prom:last-child{border-bottom:0}
+.dots{display:flex;gap:6px}.dots span{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots span.on{background:var(--acc)}
+.fl{display:flex;gap:10px;align-items:center;min-height:42px;padding:6px 14px;border-bottom:1px solid var(--line);width:100%}.fl:last-child{border-bottom:0}
+.scang{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px;max-width:860px;margin:0 auto;padding:20px 26px;width:100%;align-content:start;overflow:auto}
+.st{display:flex;gap:10px;align-items:center;min-height:32px;color:var(--tx3)}.st.done{color:var(--tx)}.st.now{color:var(--tx);font-weight:600}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--acc);animation:spin .8s linear infinite;flex:none;display:block}
+.toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:9px;box-shadow:var(--shadow);font-size:12px;font-weight:500;z-index:20;max-width:calc(100% - 40px);animation:rise .18s ease-out}
+.sheet{animation:pop .18s ease-out}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps3 div{padding:10px;border-radius:9px;background:var(--hov);font-size:12px}.steps3 div.ok{background:var(--okbg);color:var(--ok)}.steps3 div.go{box-shadow:inset 0 0 0 1px var(--acc)}
+.empty{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:56px 20px}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.scr,.onb,.sheet,.tray,.toast,.spin{animation:none}}
+@media (max-width:820px){.side{width:auto;padding:44px 12px 8px;gap:4px;flex:none;align-items:center}.side .brand,.side .volc{display:none}.split{flex-direction:column}.queue{width:auto;border-right:0;border-bottom:1px solid var(--line)}.tray{width:auto;border-left:0;border-top:1px solid var(--line)}.tbsub{display:none}.scr{padding:16px}.onb{padding-top:48px}.main{flex:none;width:100%}}
+</style>
+</helmet>
+<div class="app {{themeCls}}" style="min-height: 100vh">
+<div class="win">
+<div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<sc-if value="{{isonboard}}" hint-placeholder-val="{{true}}">
+<div class="onb">
+<sc-if value="{{onbWelcome}}" hint-placeholder-val="{{true}}"><div class="onbc">
+<span class="mark" style="width: 52px; height: 52px; border-radius: 13px"><svg class="ic" viewBox="0 0 16 16" style="width: 28px; height: 28px" aria-hidden="true"><path d="{{ic.disk}}"></path></svg></span>
+<h1 class="ttl">Welcome to ClearSpace</h1>
+<p style="font-size: 15px; color: var(--tx2)">See what fills your Mac, understand it in plain language, and choose what goes.</p>
+<div class="card" style="padding: 4px 16px">
+<div class="prom"><svg class="ic" viewBox="0 0 16 16" style="color: var(--acc)" aria-hidden="true"><path d="{{ic.lock}}"></path></svg><span><span class="b" style="display: block">Private by design</span><span class="mut sm">Scans and AI run on this Mac. Nothing is uploaded.</span></span></div>
+<div class="prom"><svg class="ic" viewBox="0 0 16 16" style="color: var(--acc)" aria-hidden="true"><path d="{{ic.shield}}"></path></svg><span><span class="b" style="display: block">You stay in charge</span><span class="mut sm">Scanning only reads. Nothing changes without your approval.</span></span></div>
+<div class="prom"><svg class="ic" viewBox="0 0 16 16" style="color: var(--acc)" aria-hidden="true"><path d="{{ic.restore}}"></path></svg><span><span class="b" style="display: block">Easy to undo</span><span class="mut sm">Files go to Trash, so you can put them back.</span></span></div>
+</div>
+<div class="foot"><div class="dots" aria-label="Step 1 of 2"><span class="on"></span><span></span></div><span style="display: flex; gap: 6px"><button class="tbtn" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{themeIcon}}"></path></svg></button><button class="btn pri lg" onClick="{{onbNext}}">Continue</button></span></div>
+</div></sc-if>
+<sc-if value="{{onbPick}}" hint-placeholder-val="{{false}}"><div class="onbc" style="animation: rise .2s ease-out">
+<h1 class="ttl">Where should we look?</h1>
+<p class="mut">Choose folders now and change them any time. Full Disk Access is not needed.</p>
+<div class="card">
+<sc-for list="{{folders}}" as="f" hint-placeholder-count="6"><label class="fl"><input type="checkbox" checked="{{f.on}}" onChange="{{f.toggle}}"><svg class="ic" viewBox="0 0 16 16" style="color: var(--acc)" aria-hidden="true"><path d="{{ic.folder}}"></path></svg><span class="grow">{{f.name}}</span><span class="mut sm">{{f.size}}</span></label></sc-for>
+<sc-if value="{{ext}}" hint-placeholder-val="{{false}}"><div class="fl"><svg class="ic" viewBox="0 0 16 16" style="color: var(--acc)" aria-hidden="true"><path d="{{ic.disk}}"></path></svg><span class="grow">Backup SSD</span><button class="btn" onClick="{{addExt}}">Remove</button></div></sc-if>
+<sc-if value="{{noExt}}" hint-placeholder-val="{{true}}"><button class="fl" style="border: 0; background: none; color: var(--acc); text-align: left" onClick="{{addExt}}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>Add folder or drive</button></sc-if>
+</div>
+<label class="card fl" style="min-height: 58px"><input type="checkbox" checked="{{contentOn}}" onChange="{{toggleContent}}"><span class="grow"><span class="b" style="display: block">Understand what is inside files</span><span class="mut sm">Enables sorting and similar-file checks. Runs on this Mac.</span></span></label>
+<div class="foot"><div class="dots" aria-label="Step 2 of 2"><span></span><span class="on"></span></div><span style="display: flex; gap: 8px"><button class="btn lg" onClick="{{onbBack}}">Back</button><button class="btn pri lg" onClick="{{startScan}}" disabled="{{noFolders}}">Start Scan</button></span></div>
+</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isscan}}" hint-placeholder-val="{{false}}">
+<div class="main">
+<div class="tb" style="padding-left: 88px"><span><h1>Scanning your Mac</h1><span class="tbsub">Read-only. Nothing is being changed</span></span><span class="grow"></span><button class="tbtn" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{themeIcon}}"></path></svg></button></div>
+<div style="max-width: 860px; margin: 18px auto 0; padding: 0 26px; width: 100%; display: flex; flex-direction: column; gap: 8px"><div class="foot"><span class="num">{{pctLabel}}</span><span class="mut sm">{{scanFiles}} files</span></div><div class="prog"><span style="width: {{pctW}}"></span></div></div>
+<div class="scang">
+<div class="card pad" style="display: flex; flex-direction: column; gap: 4px"><div class="h2" style="margin-bottom: 4px">Progress</div>
+<sc-for list="{{scanSteps}}" as="x" hint-placeholder-count="3"><div class="{{x.cls}}"><sc-if value="{{x.isDone}}" hint-placeholder-val="{{false}}"><svg class="qok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="{{ic.check}}"></path></svg></sc-if><sc-if value="{{x.isNow}}" hint-placeholder-val="{{true}}"><span class="spin"></span></sc-if><sc-if value="{{x.isTodo}}" hint-placeholder-val="{{false}}"><span class="qdot"></span></sc-if>{{x.label}}</div></sc-for>
+<sc-if value="{{aiOn}}" hint-placeholder-val="{{true}}"><div style="padding-top: 8px; margin-top: 6px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px"><div style="display: flex; gap: 8px; align-items: center"><svg class="ic" viewBox="0 0 16 16" style="color: var(--acc)" aria-hidden="true"><path d="{{ic.spark}}"></path></svg><span class="grow">Understanding contents</span><span class="mut sm">{{aiLabel}}</span><button class="btn" onClick="{{toggleAi}}">{{pauseLabel}}</button></div><div class="prog"><span style="width: {{aiW}}"></span></div></div></sc-if>
+</div>
+<div class="card pad" style="display: flex; flex-direction: column; gap: 6px"><div class="h2">Found so far</div>
+<sc-for list="{{found}}" as="x" hint-placeholder-count="3"><div class="sm" style="display: flex; gap: 8px; align-items: center"><svg class="ic" viewBox="0 0 16 16" style="color: var(--ok)" aria-hidden="true"><path d="{{ic.check}}"></path></svg>{{x.t}}</div></sc-for>
+</div>
+<div class="card pad" style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1"><div class="h2">Locations</div>
+<div class="areas" style="gap: 4px 24px"><sc-for list="{{scanLocs}}" as="l" hint-placeholder-count="6"><div class="foot sm" style="flex-wrap: nowrap"><span class="trunc">{{l.name}}</span><span class="{{l.cls}}">{{l.st}}</span></div></sc-for><div class="foot sm" style="flex-wrap: nowrap"><span class="trunc">Mail and Messages</span><span class="pill">Protected, not scanned</span></div></div>
+</div>
+<div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px"><sc-if value="{{scanning}}" hint-placeholder-val="{{true}}"><button class="btn" onClick="{{stopScan}}">Stop Scan</button></sc-if><sc-if value="{{scanDone}}" hint-placeholder-val="{{false}}"><button class="btn pri lg" onClick="{{seeResults}}">See Results</button></sc-if></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{inApp}}" hint-placeholder-val="{{false}}">
+<div class="side">
+<div class="brand sidefoot"><span class="mark"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.disk}}"></path></svg></span><span class="b">ClearSpace</span></div>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="2"><button class="{{n.cls}}" aria-current="{{n.current}}" onClick="{{n.go}}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{n.icon}}"></path></svg>{{n.label}}</button></sc-for>
+<div class="sidehd">Review</div>
+<sc-for list="{{navReview}}" as="n" hint-placeholder-count="4"><button class="{{n.cls}}" aria-current="{{n.current}}" onClick="{{n.go}}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{n.icon}}"></path></svg>{{n.label}}<sc-if value="{{n.isDone}}" hint-placeholder-val="{{false}}"><svg class="ic tick" viewBox="0 0 16 16" aria-label="Reviewed"><path d="{{ic.check}}"></path></svg></sc-if><sc-if value="{{n.showTrail}}" hint-placeholder-val="{{false}}"><span class="n">{{n.trail}}</span></sc-if></button></sc-for>
+<div class="sidehd">Recovery</div>
+<sc-for list="{{navAfter}}" as="n" hint-placeholder-count="1"><button class="{{n.cls}}" aria-current="{{n.current}}" onClick="{{n.go}}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{n.icon}}"></path></svg>{{n.label}}</button></sc-for>
+<span class="grow"></span>
+<div class="volc sidefoot"><div class="foot sm"><span class="b">{{vol.name}}</span></div><div class="prog"><span style="width: {{vol.pct}}%"></span></div><span class="mut sm">{{vol.free}} free of {{vol.cap}}</span></div>
+<button class="tbtn sm sidefoot" style="justify-content: flex-start; color: var(--tx3)" onClick="{{restart}}">Restart prototype</button>
+</div>
+<div class="main">
+<div class="tb"><span style="min-width: 0"><h1>{{title}}</h1><span class="tbsub">{{sub}}</span></span><span class="grow"></span>
+<button class="tbtn" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{themeIcon}}"></path></svg></button>
+<button class="tbtn" onClick="{{toggleTray}}" aria-label="{{trayLabel}}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v10H2zM10 3v10"></path></svg></button>
+<button class="btn" onClick="{{openPlan}}" disabled="{{planEmpty}}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.trash}}"></path></svg>{{planBtn}}</button>
+</div>
+<div class="body">
+<div class="pane">
+
+<sc-if value="{{isoverview}}" hint-placeholder-val="{{true}}"><div class="scr">
+<sc-if value="{{partial}}" hint-placeholder-val="{{false}}"><div class="note"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.warn}}"></path></svg>The scan was stopped early, so these results are incomplete.</div></sc-if>
+<div class="card pad" style="display: flex; flex-direction: column; gap: 14px">
+<div class="stats">
+<div><div class="lbl">Free now</div><div class="num">{{hero.free}}</div><sc-if value="{{vol.low}}" hint-placeholder-val="{{true}}"><span class="pill warn">{{vol.status}}</span></sc-if></div>
+<div><div class="lbl">In your plan</div><div class="num">{{hero.plan}}</div><span class="mut sm">{{hero.planSub}}</span></div>
+<div><div class="lbl">Free after cleanup</div><div class="num">{{hero.after}}</div><span class="mut sm">Estimate, once Trash is emptied</span></div>
+</div>
+<div class="bar" role="img" aria-label="Disk use by folder. The same values are in Disk Explorer."><sc-for list="{{segs}}" as="g" hint-placeholder-count="8"><span title="{{g.name}}: {{g.size}}" class="{{g.segCls}}" style="width: {{g.w}}; background: {{g.c}}"></span></sc-for></div>
+<div class="leg"><sc-for list="{{segs}}" as="g" hint-placeholder-count="8"><button onClick="{{g.go}}"><span class="dot" style="background: {{g.c}}"></span>{{g.name}} <span class="mut">{{g.size}}</span></button></sc-for></div>
+<sc-if value="{{hasFreed}}" hint-placeholder-val="{{false}}"><div class="note calm"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.check}}"></path></svg>{{freedLabel}}</div></sc-if>
+</div>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{true}}"><div class="nextc"><span class="rnd"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{next.icon}}"></path></svg></span><span class="grow" style="min-width: 200px"><span class="lbl" style="display: block">Recommended next</span><span class="b" style="display: block; font-size: 15px">{{next.title}} · {{next.size}}</span><span class="mut sm">{{next.why}}</span></span><button class="btn pri lg" onClick="{{next.go}}">Start Review</button></div></sc-if>
+<sc-if value="{{allDone}}" hint-placeholder-val="{{false}}"><div class="nextc"><span class="rnd"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.check}}"></path></svg></span><span class="grow" style="min-width: 200px"><span class="b" style="display: block; font-size: 15px">Everything is reviewed</span><span class="mut sm">Check your plan, then move the items to Trash.</span></span><button class="btn pri lg" onClick="{{openPlan}}" disabled="{{planEmpty}}">Review Plan</button></div></sc-if>
+<div class="foot"><span class="h2">What we found</span><span class="mut sm">{{progress.label}}</span></div>
+<div class="areas"><sc-for list="{{areas}}" as="f" hint-placeholder-count="5"><button class="area" onClick="{{f.go}}"><span class="rnd"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{f.icon}}"></path></svg></span><span class="grow"><span class="foot" style="flex-wrap: nowrap"><span class="b">{{f.title}}</span><span class="b">{{f.size}}</span></span><span class="mut sm" style="display: block; margin: 2px 0 7px">{{f.note}}</span><span class="{{f.statusCls}}">{{f.status}}</span></span></button></sc-for></div>
+<p class="mut sm">{{vol.unknown}} could not be read and is never treated as junk. All sizes are estimates.</p>
+</div></sc-if>
+
+<sc-if value="{{isexplorer}}" hint-placeholder-val="{{false}}"><div class="scr">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 30px"><sc-if value="{{inFolder}}" hint-placeholder-val="{{false}}"><button class="btn" onClick="{{up}}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.back}}"></path></svg>Macintosh HD</button><svg class="ic" viewBox="0 0 16 16" style="color: var(--tx3)" aria-hidden="true"><path d="{{ic.chev}}"></path></svg></sc-if><span class="b">{{crumb}}</span></div>
+<div class="tmap card" style="height: 330px; overflow: hidden"><sc-for list="{{cells}}" as="c" hint-placeholder-count="6"><button class="{{c.cls}}" title="{{c.desc}}" aria-label="{{c.desc}}" onClick="{{c.click}}" style="left: {{c.l}}; top: {{c.t}}; width: {{c.w}}; height: {{c.h}}; background: {{c.bg}}"><sc-if value="{{c.label}}" hint-placeholder-val="{{true}}"><span><b>{{c.name}}</b>{{c.size}}</span></sc-if></button></sc-for></div>
+<div class="areas" style="align-items: start">
+<div class="card" style="overflow: hidden"><sc-for list="{{rowsTree}}" as="r" hint-placeholder-count="5"><button class="{{r.cls}}" style="min-height: 34px; padding: 4px 14px" onClick="{{r.click}}"><span class="dot" style="background: {{r.bg}}"></span><span class="grow">{{r.name}}</span><span class="mut">{{r.size}}</span></button></sc-for></div>
+<div class="card pad" style="display: flex; flex-direction: column; gap: 8px"><div class="foot"><span class="h2">{{ins.title}}</span><button class="btn" onClick="{{reveal}}">Reveal in Finder</button></div><p class="sm" style="color: var(--tx2)">{{ins.why}}</p><dl class="kv" style="margin: 0"><sc-for list="{{ins.rows}}" as="r" hint-placeholder-count="3"><dt>{{r.k}}</dt><dd>{{r.v}}</dd></sc-for></dl></div>
+</div>
+</div></sc-if>
+
+<sc-if value="{{isdupes}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{hasDupe}}" hint-placeholder-val="{{true}}"><div class="split">
+<div class="queue"><div class="qhd"><span class="lbl">{{dupeSeen}}</span><div class="prog"><span style="width: {{dupeW}}"></span></div></div>
+<sc-for list="{{queue}}" as="q" hint-placeholder-count="5"><button class="{{q.cls}}" aria-current="{{q.current}}" onClick="{{q.select}}"><sc-if value="{{q.seen}}" hint-placeholder-val="{{false}}"><svg class="qok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="{{ic.check}}"></path></svg></sc-if><sc-if value="{{q.notSeen}}" hint-placeholder-val="{{true}}"><span class="qdot"></span></sc-if><span class="grow"><span class="trunc sm" style="display: block">{{q.name}}</span><span class="mut sm">{{q.meta}}</span></span></button></sc-for>
+</div>
+<div class="detail"><div class="scr" style="max-width: 660px">
+<div class="foot"><span class="grow"><h2 style="font-size: 19px; font-weight: 700; letter-spacing: -.01em; overflow-wrap: anywhere">{{dupe.name}}</h2><span class="mut">{{dupe.count}} identical copies · {{dupe.each}} each</span></span><span class="pill ok">Verified identical</span></div>
+<sc-if value="{{dupe.hasWarn}}" hint-placeholder-val="{{false}}"><div class="note"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.warn}}"></path></svg>{{dupe.warn}}</div></sc-if>
+<div class="lbl">Choose which copy stays</div>
+<div class="card" style="overflow: hidden"><sc-for list="{{dupe.copies}}" as="c" hint-placeholder-count="3"><div class="{{c.cls}}"><input type="radio" aria-label="Keep this copy" checked="{{c.keep}}" onChange="{{c.pick}}"><span class="grow"><span class="trunc" style="display: block">{{c.path}}</span><span class="mut sm">{{c.vol}} · {{c.date}}</span></span><sc-if value="{{c.notKeep}}" hint-placeholder-val="{{true}}"><label class="sm" style="display: flex; gap: 6px; align-items: center"><input type="checkbox" checked="{{c.inPlan}}" onChange="{{c.toggle}}">Move to Trash</label></sc-if><sc-if value="{{c.keep}}" hint-placeholder-val="{{false}}"><span class="pill ok">Stays</span></sc-if><button class="tbtn" onClick="{{reveal}}" aria-label="Reveal in Finder"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.folder}}"></path></svg></button></div></sc-for></div>
+<p class="mut sm">Every byte was compared, and the copy you keep is checked again before anything moves.</p>
+<div class="foot"><button class="btn" onClick="{{dupePrev}}" disabled="{{atFirstDupe}}">Previous</button><button class="btn pri" onClick="{{dupeAdvance}}">{{dupeNextLabel}}</button></div>
+</div></div>
+</div></sc-if>
+<sc-if value="{{noDupes}}" hint-placeholder-val="{{false}}"><div class="empty"><span class="rnd"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.check}}"></path></svg></span><h2 class="h2">No identical copies left</h2><p class="mut">Everything here has been handled.</p></div></sc-if>
+</sc-if>
+
+<sc-if value="{{isnear}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{hasPair}}" hint-placeholder-val="{{true}}"><div class="split">
+<div class="queue"><div class="qhd"><span class="lbl">{{nearSeen}}</span><div class="prog"><span style="width: {{nearW}}"></span></div></div>
+<sc-for list="{{nearQ}}" as="q" hint-placeholder-count="4"><button class="{{q.cls}}" aria-current="{{q.current}}" onClick="{{q.select}}"><sc-if value="{{q.seen}}" hint-placeholder-val="{{false}}"><svg class="qok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="{{ic.check}}"></path></svg></sc-if><sc-if value="{{q.notSeen}}" hint-placeholder-val="{{true}}"><span class="qdot"></span></sc-if><span class="grow"><span class="trunc sm" style="display: block">{{q.name}}</span><span class="mut sm">{{q.meta}}</span></span></button></sc-for>
+</div>
+<div class="detail"><div class="scr" style="max-width: 720px">
+<div class="foot"><span class="grow"><h2 style="font-size: 19px; font-weight: 700; letter-spacing: -.01em">{{pair.title}}</h2><span class="mut sm">{{pair.cover}}</span></span><span class="{{pair.labelCls}}">{{pair.label}}</span></div>
+<div class="note"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.warn}}"></path></svg>{{pair.limit}}</div>
+<div class="cmp">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="{{pair.a.thumb}}"></span><span class="b trunc">{{pair.a.name}}</span><span class="mut sm trunc">{{pair.a.meta}} · {{pair.a.size}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="{{pair.b.thumb}}"></span><span class="b trunc">{{pair.b.name}}</span><span class="mut sm trunc">{{pair.b.meta}} · {{pair.b.size}}</span></div>
+</div>
+<div class="card" style="overflow: hidden"><div class="difh"><span>What differs</span><span class="trunc">{{pair.a.name}}</span><span class="trunc">{{pair.b.name}}</span></div><sc-for list="{{pair.diffs}}" as="d" hint-placeholder-count="4"><div class="{{d.cls}}"><span class="mut">{{d.k}}</span><span>{{d.a}}</span><span>{{d.b}}</span></div></sc-for></div>
+<sc-if value="{{pair.notRelated}}" hint-placeholder-val="{{true}}"><div class="lbl">Your decision</div><div class="opts"><sc-for list="{{choices}}" as="o" hint-placeholder-count="3"><label class="{{o.cls}}"><input type="radio" name="decision" checked="{{o.on}}" onChange="{{o.pick}}"><span style="min-width: 0"><span class="b" style="display: block; overflow-wrap: anywhere">{{o.label}}</span><span class="mut sm" style="overflow-wrap: anywhere">{{o.sub}}</span></span></label></sc-for></div></sc-if>
+<div class="foot"><button class="btn" onClick="{{pairPrev}}" disabled="{{atFirstPair}}">Previous</button><button class="btn pri" onClick="{{nearAdvance}}">{{nearNextLabel}}</button></div>
+</div></div>
+</div></sc-if>
+</sc-if>
+
+<sc-if value="{{iscats}}" hint-placeholder-val="{{false}}"><div class="scr">
+<div class="cats"><sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><button class="{{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.go}}"><span class="rnd" style="width: 30px; height: 30px; border-radius: 8px"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{c.icon}}"></path></svg></span><span style="min-width: 0"><span class="b trunc" style="display: block">{{c.name}}</span><span class="mut sm">{{c.count}} · {{c.size}}</span></span></button></sc-for></div>
+<div class="foot"><span class="h2">{{cat.name}}</span><span class="mut sm">{{contentMode}}. Groups overlap</span></div>
+<div class="card" style="overflow: hidden"><sc-for list="{{catFiles}}" as="f" hint-placeholder-count="3"><div class="row"><span class="grow"><span class="trunc" style="display: block">{{f.name}}</span><span class="mut sm">{{f.ev}}</span></span><span class="{{f.bandCls}}">{{f.band}}</span><sc-if value="{{f.open}}" hint-placeholder-val="{{true}}"><button class="btn" onClick="{{f.confirm}}">Correct</button><button class="btn" onClick="{{f.ignore}}">Not Correct</button></sc-if><sc-if value="{{f.closed}}" hint-placeholder-val="{{false}}"><span class="mut sm">{{f.stLabel}}</span></sc-if></div></sc-for></div>
+<p class="mut sm">A category is only a label. It is never a reason to delete, and your files stay where they are.</p>
+</div></sc-if>
+
+<sc-if value="{{iscaches}}" hint-placeholder-val="{{false}}"><div class="scr">
+<div class="foot"><div class="seg"><button class="{{segApps}}" onClick="{{goApps}}">App Caches</button><button class="{{segDev}}" onClick="{{goDev}}">Developer Storage</button></div><span class="mut sm">{{rowsTotal}} to review</span></div>
+<div class="card" style="overflow: hidden"><sc-for list="{{rows}}" as="r" hint-placeholder-count="5"><div class="row"><span style="width: 15px; flex: none"><sc-if value="{{r.free}}" hint-placeholder-val="{{true}}"><input type="checkbox" aria-label="Add {{r.name}} to plan" checked="{{r.inPlan}}" onChange="{{r.toggle}}"></sc-if></span><span class="grow"><span class="foot" style="justify-content: flex-start; gap: 8px"><span class="b">{{r.name}}</span><span class="mut sm">{{r.age}}</span></span><span class="sm" style="color: var(--tx2)">{{r.rebuild}}.</span></span><sc-if value="{{r.isOpen}}" hint-placeholder-val="{{false}}"><button class="btn" onClick="{{quitChrome}}">Quit Chrome</button></sc-if><sc-if value="{{r.locked}}" hint-placeholder-val="{{false}}"><span class="pill">{{r.lockLabel}}</span></sc-if><span class="b" style="width: 62px; text-align: right; flex: none">{{r.size}}</span></div></sc-for></div>
+<div class="foot"><span class="mut sm">Rebuilding costs time or internet. It is a storage choice, not a repair.</span><button class="btn pri" onClick="{{finishCaches}}">{{finishLabel}}</button></div>
+</div></sc-if>
+
+<sc-if value="{{ishistory}}" hint-placeholder-val="{{false}}"><div class="scr">
+<sc-if value="{{hasTrash}}" hint-placeholder-val="{{false}}"><div class="nextc"><span class="rnd"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.trash}}"></path></svg></span><span class="grow" style="min-width: 200px"><span class="b" style="display: block">{{trashSize}} is waiting in Trash</span><span class="mut sm">It still uses disk space until you empty Trash.</span></span><button class="btn" onClick="{{emptyTrash}}">Open Trash in Finder</button></div></sc-if>
+<sc-for list="{{history}}" as="h" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 6px"><div class="foot"><span class="h2">{{h.date}}</span><span class="mut sm">{{h.sum}}</span></div><div class="card" style="overflow: hidden"><sc-for list="{{h.items}}" as="i" hint-placeholder-count="3"><div class="row" style="min-height: 46px"><span class="grow trunc">{{i.name}}</span><span class="mut sm">{{i.size}}</span><span class="{{i.stCls}}">{{i.status}}</span><sc-if value="{{i.can}}" hint-placeholder-val="{{true}}"><button class="btn" onClick="{{i.restore}}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.restore}}"></path></svg>Restore</button></sc-if></div></sc-for></div></div></sc-for>
+</div></sc-if>
+
+</div>
+<sc-if value="{{trayOpen}}" hint-placeholder-val="{{true}}">
+<div class="tray">
+<div class="trayb">
+<div class="foot"><span class="h2">Cleanup plan</span><sc-if value="{{hasPlan}}" hint-placeholder-val="{{true}}"><span class="mut sm">{{planCount}} {{planWord}}</span></sc-if></div>
+<sc-if value="{{trayEmpty}}" hint-placeholder-val="{{false}}"><p class="mut sm">Nothing chosen yet. Items appear here as you review them.</p></sc-if>
+<sc-for list="{{planGroups}}" as="g" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 2px"><div class="foot sm" style="flex-wrap: nowrap"><span class="b">{{g.label}}</span><span class="b">{{g.size}}</span></div><sc-for list="{{g.items}}" as="i" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 6px; min-height: 26px"><span class="sm trunc grow" style="color: var(--tx2)">{{i.name}}</span><span class="mut sm">{{i.size}}</span><button class="tbtn" style="min-width: 22px; height: 22px; padding: 0" onClick="{{i.remove}}" aria-label="Remove {{i.name}} from plan"><svg class="ic" viewBox="0 0 16 16" style="width: 12px; height: 12px" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></div></sc-for></div></sc-for>
+<sc-if value="{{hasTrashOrPlan}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line)"><div class="foot sm" style="flex-wrap: nowrap"><span>Free after cleanup</span><span class="b">{{hero.after}}</span></div><div class="mtr" role="img" aria-label="{{hero.free}} free now, {{hero.after}} estimated after cleanup"><span style="width: {{meter.nowW}}; background: var(--tx3)"></span><span style="width: {{meter.addW}}; background: var(--acc)"></span></div><span class="mut sm">{{hero.free}} now. Estimate only.</span></div></sc-if>
+<div class="tl" style="padding-top: 10px; border-top: 1px solid var(--line)"><span><i>1</i>Choose what can go</span><span><i>2</i>Move it to Trash, where it can be restored</span><span><i>3</i>Empty Trash to free the space</span></div>
+</div>
+<div class="trayf"><button class="btn pri lg" onClick="{{openPlan}}" disabled="{{planEmpty}}">Review Plan</button></div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{sheetPlan}}" hint-placeholder-val="{{false}}">
+<div class="scrim"><div class="sheet" role="dialog" aria-label="Review plan">
+<div class="sheethd"><h2>Move {{planCount}} {{planWord}} to Trash?</h2><p class="mut">About {{planSize}}. They stay recoverable, and still use space, until you empty Trash.</p></div>
+<div class="sheetbd">
+<sc-if value="{{planBlocked}}" hint-placeholder-val="{{false}}"><div class="note" style="align-items: center; margin-bottom: 8px"><span class="grow">Chrome is open, so its cache will be skipped.</span><button class="btn" onClick="{{quitChrome}}">Quit Chrome</button></div></sc-if>
+<sc-for list="{{planGroups}}" as="g" hint-placeholder-count="2"><div style="margin-bottom: 10px"><div class="foot sm"><span class="b">{{g.label}}</span><span class="b">{{g.size}}</span></div><sc-for list="{{g.items}}" as="i" hint-placeholder-count="2"><div class="plani"><span class="grow"><span class="trunc" style="display: block">{{i.name}}</span><span class="mut sm trunc" style="display: block">{{i.path}}</span></span><span class="sm">{{i.size}}</span><button class="tbtn" onClick="{{i.remove}}" aria-label="Remove from plan"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></div></sc-for></div></sc-for>
+</div>
+<div class="sheetft"><button class="btn" onClick="{{closeSheet}}">Keep Reviewing</button><button class="btn pri" onClick="{{run}}" disabled="{{noMovable}}">{{moveLabel}}</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{sheetDone}}" hint-placeholder-val="{{false}}">
+<div class="scrim"><div class="sheet" role="dialog" aria-label="Result">
+<div class="sheethd"><h2>{{res.moved}} {{resPlural}} moved to Trash</h2><p class="mut">{{res.size}} is in Trash. Your free space has not changed yet.</p></div>
+<div class="sheetbd" style="display: flex; flex-direction: column; gap: 10px; padding-bottom: 14px">
+<div class="steps3"><div class="ok"><span class="b" style="display: block">Chosen</span>Done</div><div class="ok"><span class="b" style="display: block">In Trash</span>Done</div><div class="go"><span class="b" style="display: block">Empty Trash</span>Your call</div></div>
+<sc-if value="{{res.hasSkipped}}" hint-placeholder-val="{{false}}"><div class="note">{{res.skippedText}}</div></sc-if>
+<p class="mut sm">Changed your mind? Restore anything from History while it is in Trash.</p>
+</div>
+<div class="sheetft"><button class="btn" onClick="{{toHistory}}">View History</button><button class="btn" onClick="{{closeSheet}}">Done</button><button class="btn pri" onClick="{{emptyTrash}}">Open Trash in Finder</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}"><div class="toast" role="status">{{toast}}</div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"appearance":{"editor":"enum","options":["light","dark"],"default":"light"},"startAt":{"editor":"enum","options":["onboard","scan","overview","explorer","dupes","near","cats","caches","history"],"default":"onboard"},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = window.GuidedPro.init({ theme: p.appearance ?? 'light', start: p.startAt ?? 'onboard' }); }
+  componentDidMount() { window.ClearSpace.mount(this); }
+  componentWillUnmount() { window.ClearSpace.unmount(this); window.GuidedPro.unmount(); }
+  renderVals() { return window.GuidedPro.vals(this); }
+}
+</script>
+</body>
+</html>
