@@ -21,7 +21,7 @@ decided yet is marked **[TBD: …]**; fill those in before going live.
 | Platform | macOS 26 or later, Apple silicon only |
 | Language | English (more languages are not available yet) |
 | Price | **[TBD: free / paid, and the price]** |
-| Distribution | **[TBD: Mac App Store, direct download (notarized), or both]** |
+| Distribution | Direct download: a notarized disk image (`Winnow-<version>.dmg`) on GitHub Releases. The App Sandbox is off, so the Mac App Store isn't possible without turning it back on. **[TBD: confirm, and whether xaqee.com hosts a copy]** |
 | Version at launch | 1.0.0 |
 | Release date | **[TBD]** |
 

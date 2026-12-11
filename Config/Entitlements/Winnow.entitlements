@@ -2,30 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Mac App Store requires App Sandbox. Hardened runtime stays on via the project setting.
-	     Standard folders use the matching sandbox entitlements; Desktop, Documents, Library and
-	     a few home-relative tool caches use temporary exceptions until a bookmark-based access
-	     model covers them. This still does not grant root access or bypass TCC, SIP or POSIX. -->
-	<key>com.apple.security.app-sandbox</key>
-	<true/>
-	<key>com.apple.security.files.user-selected.read-write</key>
-	<true/>
-	<key>com.apple.security.files.downloads.read-write</key>
-	<true/>
-	<key>com.apple.security.assets.pictures.read-write</key>
-	<true/>
-	<key>com.apple.security.assets.music.read-write</key>
-	<true/>
-	<key>com.apple.security.assets.movies.read-write</key>
-	<true/>
-	<key>com.apple.security.temporary-exception.files.home-relative-path.read-write</key>
-	<array>
-		<string>/Desktop/</string>
-		<string>/Documents/</string>
-		<string>/Library/</string>
-		<string>/.Trash/</string>
-		<string>/.npm/</string>
-		<string>/.gradle/</string>
-	</array>
+	<!-- No App Sandbox: Winnow ships outside the Mac App Store, Developer ID signed and notarized. Hardened runtime
+	     stays on via the project setting. macOS still asks before Winnow reads Desktop, Documents, Downloads or
+	     removable drives (the usage descriptions in Info.plist). This grants no root access and doesn't bypass
+	     TCC, SIP or POSIX permissions. -->
 </dict>
 </plist>
