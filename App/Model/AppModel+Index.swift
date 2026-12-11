@@ -41,7 +41,7 @@ extension AppModel {
 
         var stale = changedRoots
         let rootPaths = snapshot.core.roots.compactMap(\.tree.path)
-        // Without the history of this volume, changes made while ClearSpace was closed are unknown.
+        // Without the history of this volume, changes made while Winnow was closed are unknown.
         for root in rootPaths where snapshot.cursor?.volumes[root] != ChangeMonitor.volumeUUID(forPath: root) {
             stale.insert(root)
         }

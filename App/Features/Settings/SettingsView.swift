@@ -59,7 +59,7 @@ private struct ExclusionSettings: View {
             .listStyle(.bordered)
             HStack {
                 Button {
-                    let chosen = Finder.chooseFolders(message: "Choose folders Mac Cleaner should never scan or clean.")
+                    let chosen = Finder.chooseFolders(message: "Choose folders Winnow should never scan or clean.")
                     model.exclusions = Array(Set(model.exclusions + chosen.map(\.path))).sorted()
                 } label: {
                     Image(systemName: "plus")
@@ -112,7 +112,7 @@ private struct DataSettings: View {
                 LabeledContent("Free-space history") {
                     Button("Clear") { model.clearReadings() }
                 }
-                Text("Saved results let Mac Cleaner reopen your last scan. They hold names, sizes and fingerprints, never file contents.")
+                Text("Saved results let Winnow reopen your last scan. They hold names, sizes and fingerprints, never file contents.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -122,7 +122,7 @@ private struct DataSettings: View {
                         Button("Show in Finder") { Finder.reveal([directory.path]) }
                     }
                 }
-                Text("Mac Cleaner keeps its history and your corrections locally. File contents, paths and results are never uploaded.")
+                Text("Winnow keeps its history and your corrections locally. File contents, paths and results are never uploaded.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 LabeledContent("Privacy") {
@@ -137,7 +137,7 @@ private struct DataSettings: View {
         .confirmationDialog("Clear cleanup history?", isPresented: $confirmHistory) {
             Button("Clear History", role: .destructive) { model.clearHistory() }
         } message: {
-            Text("You will no longer be able to restore earlier cleanups from Mac Cleaner. Items stay in Trash until you empty it.")
+            Text("You will no longer be able to restore earlier cleanups from Winnow. Items stay in Trash until you empty it.")
         }
     }
 }
@@ -157,17 +157,17 @@ private struct MonitoringSettings: View {
                 Picker("Remind me to scan", selection: $model.reminderInterval) {
                     ForEach(ScanReminderInterval.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
-                Text("Checked while Mac Cleaner is open, including from the menu bar. Notifications only open the app; nothing is scanned or removed by itself.")
+                Text("Checked while Winnow is open, including from the menu bar. Notifications only open the app; nothing is scanned or removed by itself.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 if model.notificationsDenied {
-                    LabeledContent("Notifications are off for Mac Cleaner") {
+                    LabeledContent("Notifications are off for Winnow") {
                         Button("Open Notification Settings") { Notifier.openSettings() }
                     }
                 }
             }
             Section {
-                Toggle("Open Mac Cleaner at login", isOn: Binding(get: { model.loginItemState == .on || model.loginItemState == .needsApproval },
+                Toggle("Open Winnow at login", isOn: Binding(get: { model.loginItemState == .on || model.loginItemState == .needsApproval },
                                                                 set: { model.setLaunchAtLogin($0) }))
                     .disabled(model.loginItemState == .unavailable)
                 if model.loginItemState == .needsApproval {
@@ -175,7 +175,7 @@ private struct MonitoringSettings: View {
                         Button("Open Login Items") { LoginItem.openSettings() }
                     }
                 }
-                Text("With the menu bar item on, Mac Cleaner starts quietly in the menu bar and keeps running when you close its window.")
+                Text("With the menu bar item on, Winnow starts quietly in the menu bar and keeps running when you close its window.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

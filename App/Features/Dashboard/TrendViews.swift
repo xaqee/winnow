@@ -2,7 +2,7 @@ import Charts
 import Domain
 import SwiftUI
 
-/// Free space over time, from readings taken while ClearSpace is open. One series, so no legend:
+/// Free space over time, from readings taken while Winnow is open. One series, so no legend:
 /// the title names it. The low-space warning level is a labeled reference line when alerts are on.
 struct StorageTrendSection: View {
     @Environment(AppModel.self) private var model
@@ -100,6 +100,6 @@ struct StorageTrendSection: View {
     func caption(first: VolumeReading, last: VolumeReading) -> String {
         let change = last.available - first.available
         let direction = change >= 0 ? String(localized: "\(Fmt.bytes(change)) more") : String(localized: "\(Fmt.bytes(-change)) less")
-        return String(localized: "\(direction) free than on \(Fmt.date(first.date)). Measured only while Mac Cleaner is open, so gaps are normal.")
+        return String(localized: "\(direction) free than on \(Fmt.date(first.date)). Measured only while Winnow is open, so gaps are normal.")
     }
 }

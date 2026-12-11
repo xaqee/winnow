@@ -10,8 +10,8 @@ import Testing
 /// bundle identifier is selectable, and the executor re-derives that on its own.
 @Suite("System caches")
 struct SystemCacheTests {
-    static let apps = FakeApps(names: ["org.videolan.vlc": "VLC", "com.example.Editor": "Editor", "com.example.ClearSpace": "ClearSpace"])
-    static let ownCache = "Library/Caches/com.example.ClearSpace"
+    static let apps = FakeApps(names: ["org.videolan.vlc": "VLC", "com.example.Editor": "Editor", "com.example.Winnow": "Winnow"])
+    static let ownCache = "Library/Caches/com.example.Winnow"
 
     /// One app-owned folder per kind of evidence, plus Apple and unidentified folders, a shared
     /// store another rule claims, and this app's own cache.
@@ -96,7 +96,7 @@ struct SystemCacheTests {
 
         // The shared store is left to its own report-only rule, and this app's cache is never offered.
         let paths = findings.flatMap { [$0.location] + $0.members.map(\.path) }
-        #expect(!paths.contains { $0.contains("org.swift.swiftpm") || $0.contains("com.example.ClearSpace") })
+        #expect(!paths.contains { $0.contains("org.swift.swiftpm") || $0.contains("com.example.Winnow") })
     }
 
     @Test func lockedFindingsListEachFolder() throws {
@@ -189,7 +189,7 @@ struct SystemCacheTests {
             // Apple's caches, a shared store and this app's own data are never per-app roots.
             forged(fx, "Library/Caches/com.apple.helpd/index", ruleRoot: "Library/Caches/com.apple.helpd", owners: ["com.apple.helpd"]),
             forged(fx, "Library/Caches/org.swift.swiftpm/repositories", ruleRoot: "Library/Caches/org.swift.swiftpm", owners: ["org.swift.swiftpm"]),
-            forged(fx, Self.ownCache + "/thumbs", ruleRoot: Self.ownCache, owners: ["com.example.ClearSpace"]),
+            forged(fx, Self.ownCache + "/thumbs", ruleRoot: Self.ownCache, owners: ["com.example.Winnow"]),
             // Neither the parent itself nor a root nested inside an app folder is a per-app root.
             forged(fx, "Library/Caches/GeoServices", ruleRoot: "Library/Caches", owners: []),
             forged(fx, "Library/Caches/org.videolan.vlc/sub/deep", ruleRoot: "Library/Caches/org.videolan.vlc/sub", owners: ["org.videolan.vlc"]),

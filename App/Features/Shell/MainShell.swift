@@ -108,7 +108,7 @@ private struct Sidebar: View {
         List(selection: selection) {
             HStack(spacing: 9) {
                 BrandMark()
-                Text("Mac Cleaner").font(.system(size: 13, weight: .semibold))
+                Text("Winnow").font(.system(size: 13, weight: .semibold))
             }
             .padding(.bottom, 6)
             .selectionDisabled()
@@ -160,7 +160,7 @@ private struct Sidebar: View {
                     } label: {
                         Label("About", systemImage: "info.circle")
                     }
-                    .help("About Mac Cleaner")
+                    .help("About Winnow")
                 }
                 .font(.system(size: 12))
                 .buttonStyle(.borderless)

@@ -10,7 +10,7 @@
 		0242CCD5F97B48F53DD4581A /* AppModel+Areas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE3BA0267FA237338F32E17 /* AppModel+Areas.swift */; };
 		086FD29615312DB7207FAB33 /* AppModel+Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CC4CCED7FD4C383196EFB57 /* AppModel+Review.swift */; };
 		0A66F572FC316B2031F9A732 /* TrendViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 794DD4EBB34312609858133B /* TrendViews.swift */; };
-		0EA5E4B739282D1FC1391434 /* ClearSpaceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CC96414424D821E04F6DC9C /* ClearSpaceApp.swift */; };
+		0EA5E4B739282D1FC1391434 /* WinnowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CC96414424D821E04F6DC9C /* WinnowApp.swift */; };
 		171B2BCE73501C81C3AD1E13 /* CategoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AA630C39F0143E7A3D7ED50 /* CategoriesView.swift */; };
 		1A19D7BDAF99CF55A9BE781D /* AppModel+Monitoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = 410EA18F7A96E355FF198F3A /* AppModel+Monitoring.swift */; };
 		1B1F179B6DF72751EC7D5DB1 /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81B32486B16C8EA865C6B0E4 /* Motion.swift */; };
@@ -32,7 +32,7 @@
 		6CFA1694E446634B5337EB9A /* FileActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 067111A01E9565C705CF6C47 /* FileActions.swift */; };
 		6E2026905D101A674A98E52E /* AppModel+Workflow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35CB56D62812147E42C21928 /* AppModel+Workflow.swift */; };
 		71F5327608F024DCE0B1E3FB /* ExportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01DAE9C6F336CA38B2E97B0D /* ExportSheet.swift */; };
-		72573D20DCB2CAA4FB311362 /* ClearSpaceKit in Frameworks */ = {isa = PBXBuildFile; productRef = 004EF180CD8476441F68280E /* ClearSpaceKit */; };
+		72573D20DCB2CAA4FB311362 /* WinnowKit in Frameworks */ = {isa = PBXBuildFile; productRef = 004EF180CD8476441F68280E /* WinnowKit */; };
 		758356F836CB5CF6B64B14E1 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 864E6CC80023374B57256DCE /* OnboardingView.swift */; };
 		7BBF629A585A084A08C5A169 /* OverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8EA21E95F414448AD10576D /* OverviewView.swift */; };
 		7C328F1390B5BE59E3EDA681 /* PrivacyPolicyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6594ED24A5CB9F49A3DC1D8D /* PrivacyPolicyView.swift */; };
@@ -61,7 +61,7 @@
 		0CE3BA0267FA237338F32E17 /* AppModel+Areas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Areas.swift"; sourceTree = "<group>"; };
 		2AD4574D17E6206223F3C453 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		2DFCF1C288DEBDFC0F278E0A /* AppModel+LocalModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+LocalModel.swift"; sourceTree = "<group>"; };
-		3535454BDD68360F46AB3105 /* ClearSpaceKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ClearSpaceKit; path = Packages/ClearSpaceKit; sourceTree = SOURCE_ROOT; };
+		3535454BDD68360F46AB3105 /* WinnowKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = WinnowKit; path = Packages/WinnowKit; sourceTree = SOURCE_ROOT; };
 		35CB56D62812147E42C21928 /* AppModel+Workflow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Workflow.swift"; sourceTree = "<group>"; };
 		36D3076EDF9EC18606023299 /* NearDuplicatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearDuplicatesView.swift; sourceTree = "<group>"; };
 		410EA18F7A96E355FF198F3A /* AppModel+Monitoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Monitoring.swift"; sourceTree = "<group>"; };
@@ -71,7 +71,7 @@
 		66493017874936D04E25C6DB /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		679F7D8AEC991141873B80E0 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		6AA630C39F0143E7A3D7ED50 /* CategoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesView.swift; sourceTree = "<group>"; };
-		6CC96414424D821E04F6DC9C /* ClearSpaceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClearSpaceApp.swift; sourceTree = "<group>"; };
+		6CC96414424D821E04F6DC9C /* WinnowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WinnowApp.swift; sourceTree = "<group>"; };
 		779F17C18DCF1CC6661EAE47 /* DuplicatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicatesView.swift; sourceTree = "<group>"; };
 		794DD4EBB34312609858133B /* TrendViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendViews.swift; sourceTree = "<group>"; };
 		7B63BD79B418C7EB482F914C /* ScanVisuals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanVisuals.swift; sourceTree = "<group>"; };
@@ -98,7 +98,7 @@
 		E8EA21E95F414448AD10576D /* OverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewView.swift; sourceTree = "<group>"; };
 		EDDA934E32750EF13E7F8304 /* DemoDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoDriver.swift; sourceTree = "<group>"; };
 		F018005BB6480F398D4DD509 /* DeveloperView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperView.swift; sourceTree = "<group>"; };
-		F2A1F059CB60400B78486AFC /* Mac Cleaner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Mac Cleaner.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2A1F059CB60400B78486AFC /* Winnow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Winnow.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -106,7 +106,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				72573D20DCB2CAA4FB311362 /* ClearSpaceKit in Frameworks */,
+				72573D20DCB2CAA4FB311362 /* WinnowKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -140,7 +140,7 @@
 		19E58748C9FA0C16B6F948F3 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F2A1F059CB60400B78486AFC /* Mac Cleaner.app */,
+				F2A1F059CB60400B78486AFC /* Winnow.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -198,7 +198,7 @@
 		5F1B27AE7307401E26E2A4F1 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				6CC96414424D821E04F6DC9C /* ClearSpaceApp.swift */,
+				6CC96414424D821E04F6DC9C /* WinnowApp.swift */,
 				6C73B3B1150D4CA1C7B22647 /* Components */,
 				DF64073A5152F40D725F3CDD /* Composition */,
 				6CE50E1EF8F15F923F9FC568 /* Debug */,
@@ -263,7 +263,7 @@
 		6DF7AACEE4A56C1C6782C6B8 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				3535454BDD68360F46AB3105 /* ClearSpaceKit */,
+				3535454BDD68360F46AB3105 /* WinnowKit */,
 			);
 			path = Packages;
 			sourceTree = "<group>";
@@ -399,9 +399,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		5F1E23A879FFFA6B6D805281 /* ClearSpace */ = {
+		5F1E23A879FFFA6B6D805281 /* Winnow */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F80C00DCF4F437F41DC6F16E /* Build configuration list for PBXNativeTarget "ClearSpace" */;
+			buildConfigurationList = F80C00DCF4F437F41DC6F16E /* Build configuration list for PBXNativeTarget "Winnow" */;
 			buildPhases = (
 				17E6B4C942CC7A807649F930 /* Sources */,
 				CA580B41266F33FB4875F7B5 /* Resources */,
@@ -411,12 +411,12 @@
 			);
 			dependencies = (
 			);
-			name = ClearSpace;
+			name = Winnow;
 			packageProductDependencies = (
-				004EF180CD8476441F68280E /* ClearSpaceKit */,
+				004EF180CD8476441F68280E /* WinnowKit */,
 			);
-			productName = ClearSpace;
-			productReference = F2A1F059CB60400B78486AFC /* Mac Cleaner.app */;
+			productName = Winnow;
+			productReference = F2A1F059CB60400B78486AFC /* Winnow.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -428,7 +428,7 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 			};
-			buildConfigurationList = 9E18D32B95B85955CF423FA8 /* Build configuration list for PBXProject "ClearSpace" */;
+			buildConfigurationList = 9E18D32B95B85955CF423FA8 /* Build configuration list for PBXProject "Winnow" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -438,14 +438,14 @@
 			mainGroup = 271AB2886DFCEC981A04A90D;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				1C350EF2E8E2AFD89E4A44F0 /* XCLocalSwiftPackageReference "Packages/ClearSpaceKit" */,
+				1C350EF2E8E2AFD89E4A44F0 /* XCLocalSwiftPackageReference "Packages/WinnowKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 19E58748C9FA0C16B6F948F3 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				5F1E23A879FFFA6B6D805281 /* ClearSpace */,
+				5F1E23A879FFFA6B6D805281 /* Winnow */,
 			);
 		};
 /* End PBXProject section */
@@ -482,7 +482,7 @@
 				52D0E15FF0BE53726BA7BFBF /* CachesView.swift in Sources */,
 				171B2BCE73501C81C3AD1E13 /* CategoriesView.swift in Sources */,
 				E9EF51BEFC7871122C7251D2 /* ChangesViews.swift in Sources */,
-				0EA5E4B739282D1FC1391434 /* ClearSpaceApp.swift in Sources */,
+				0EA5E4B739282D1FC1391434 /* WinnowApp.swift in Sources */,
 				4E01C40F720C5DBBE2C84F21 /* Components.swift in Sources */,
 				53F79802CFC68E31F53CB8D5 /* DemoDriver.swift in Sources */,
 				9742FC0D7656E7BD158FA26F /* DeveloperView.swift in Sources */,
@@ -520,8 +520,8 @@
 				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLEARSPACE_BUNDLE_ID = com.clean.my.mac.storage.cleaner;
-				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/ClearSpace.entitlements;
+				WINNOW_BUNDLE_ID = com.xaqee.winnow;
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/Winnow.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -538,9 +538,9 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(CLEARSPACE_BUNDLE_ID)";
-				PRODUCT_MODULE_NAME = ClearSpace;
-				PRODUCT_NAME = "Mac Cleaner";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WINNOW_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = Winnow;
+				PRODUCT_NAME = "Winnow";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 			};
@@ -611,8 +611,8 @@
 				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLEARSPACE_BUNDLE_ID = com.clean.my.mac.storage.cleaner;
-				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/ClearSpace.entitlements;
+				WINNOW_BUNDLE_ID = com.xaqee.winnow;
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/Winnow.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -629,9 +629,9 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(CLEARSPACE_BUNDLE_ID)";
-				PRODUCT_MODULE_NAME = ClearSpace;
-				PRODUCT_NAME = "Mac Cleaner";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WINNOW_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = Winnow;
+				PRODUCT_NAME = "Winnow";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
@@ -707,7 +707,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		9E18D32B95B85955CF423FA8 /* Build configuration list for PBXProject "ClearSpace" */ = {
+		9E18D32B95B85955CF423FA8 /* Build configuration list for PBXProject "Winnow" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D403BF7BC945C360D2E6FE37 /* Debug */,
@@ -716,7 +716,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		F80C00DCF4F437F41DC6F16E /* Build configuration list for PBXNativeTarget "ClearSpace" */ = {
+		F80C00DCF4F437F41DC6F16E /* Build configuration list for PBXNativeTarget "Winnow" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				92DEB468F164DD1B70741C25 /* Debug */,
@@ -728,16 +728,16 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		1C350EF2E8E2AFD89E4A44F0 /* XCLocalSwiftPackageReference "Packages/ClearSpaceKit" */ = {
+		1C350EF2E8E2AFD89E4A44F0 /* XCLocalSwiftPackageReference "Packages/WinnowKit" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/ClearSpaceKit;
+			relativePath = Packages/WinnowKit;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		004EF180CD8476441F68280E /* ClearSpaceKit */ = {
+		004EF180CD8476441F68280E /* WinnowKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = ClearSpaceKit;
+			productName = WinnowKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

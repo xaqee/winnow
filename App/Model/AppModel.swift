@@ -330,7 +330,7 @@ final class AppModel {
     }
 
     func addFolders() {
-        let urls = Finder.chooseFolders(message: String(localized: "Choose folders or drives for Mac Cleaner to analyze. Scanning only reads."))
+        let urls = Finder.chooseFolders(message: String(localized: "Choose folders or drives for Winnow to analyze. Scanning only reads."))
         for url in urls {
             let path = FileStat.canonicalPath(url.path) ?? url.path
             guard !folders.contains(where: { $0.path == path }) else { continue }

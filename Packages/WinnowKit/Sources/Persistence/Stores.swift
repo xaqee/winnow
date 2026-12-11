@@ -13,7 +13,7 @@ public struct StorageLocations: Sendable {
 
     public static func applicationSupport() throws -> StorageLocations {
         let base = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-        let dir = base.appendingPathComponent("ClearSpace", isDirectory: true)
+        let dir = base.appendingPathComponent("Winnow", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return StorageLocations(directory: dir)
     }

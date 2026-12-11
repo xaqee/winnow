@@ -38,11 +38,11 @@ struct DemoInstalledApps: InstalledAppLookup {
 
 /// Debug-only UI walkthrough: drives the model through every screen and writes window
 /// snapshots, for visual review without Screen Recording permission.
-/// Launch with: -ClearSpaceDemoHome <dir> -ClearSpaceSnapshotDir <dir> [-ClearSpaceSnapshotSize <w>x<h>]
+/// Launch with: -WinnowDemoHome <dir> -WinnowSnapshotDir <dir> [-WinnowSnapshotSize <w>x<h>]
 @MainActor
 enum DemoDriver {
     static func runIfRequested(_ model: AppModel, openWindow: OpenWindowAction) {
-        guard let dir = UserDefaults.standard.string(forKey: "ClearSpaceSnapshotDir") else { return }
+        guard let dir = UserDefaults.standard.string(forKey: "WinnowSnapshotDir") else { return }
         try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
         Task { await walk(model, openWindow: openWindow, dir: dir) }
     }
@@ -55,8 +55,8 @@ enum DemoDriver {
         }
 
         model.appearance = .light
-        // Optional window content size, e.g. -ClearSpaceSnapshotSize 880x600, to review layouts.
-        if let size = UserDefaults.standard.string(forKey: "ClearSpaceSnapshotSize")?.split(separator: "x").compactMap({ Double($0) }),
+        // Optional window content size, e.g. -WinnowSnapshotSize 880x600, to review layouts.
+        if let size = UserDefaults.standard.string(forKey: "WinnowSnapshotSize")?.split(separator: "x").compactMap({ Double($0) }),
            size.count == 2, let window = NSApp.windows.first(where: { $0.isVisible && $0.frame.width > 700 }) {
             window.setContentSize(NSSize(width: size[0], height: size[1]))
         }
@@ -82,13 +82,13 @@ enum DemoDriver {
         for page in AboutPage.allCases {
             model.aboutPage = page
             await pause(1.5)
-            capture(windowTitled: "About Mac Cleaner", "00-about-\(page.rawValue)", dir: dir)
+            capture(windowTitled: "About Winnow", "00-about-\(page.rawValue)", dir: dir)
         }
         model.appearance = .dark
         model.aboutPage = .overview
         await pause(1.5)
-        capture(windowTitled: "About Mac Cleaner", "00-about-overview-dark", dir: dir)
-        NSApp.windows.first { $0.title == "About Mac Cleaner" }?.close()
+        capture(windowTitled: "About Winnow", "00-about-overview-dark", dir: dir)
+        NSApp.windows.first { $0.title == "About Winnow" }?.close()
         openWindow(id: "privacy")
         await pause(1.5)
         capture(windowTitled: "Privacy Policy", "00-privacy-dark", dir: dir)
@@ -275,8 +275,8 @@ enum DemoDriver {
         // vibrancy); fall back to drawing the view hierarchy.
         typealias CreateImage = @convention(c) (CGRect, UInt32, UInt32, UInt32) -> Unmanaged<CGImage>?
         // Without Screen Recording permission the window server returns a blank image;
-        // -ClearSpaceSnapshotDrawViews YES draws the views instead.
-        if !UserDefaults.standard.bool(forKey: "ClearSpaceSnapshotDrawViews"), let handle = dlopen("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics", RTLD_NOW),
+        // -WinnowSnapshotDrawViews YES draws the views instead.
+        if !UserDefaults.standard.bool(forKey: "WinnowSnapshotDrawViews"), let handle = dlopen("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics", RTLD_NOW),
            let symbol = dlsym(handle, "CGWindowListCreateImage"),
            let image = unsafeBitCast(symbol, to: CreateImage.self)(.null, 1 << 3, UInt32(window.windowNumber), 1 | 1 << 3)?.takeRetainedValue(),
            image.width > 1 {

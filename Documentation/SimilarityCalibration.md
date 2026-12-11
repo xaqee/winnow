@@ -1,7 +1,7 @@
 # Similar-file calibration
 
 **Status: uncalibrated.** The shipped thresholds are `SimilarityThresholds.conservativeDefaults`
-(`Packages/ClearSpaceKit/Sources/SemanticSimilarity/SimilarityThresholds.swift`), calibration revision
+(`Packages/WinnowKit/Sources/SemanticSimilarity/SimilarityThresholds.swift`), calibration revision
 `uncalibrated-defaults-1`. They are hand-picked conservative values. No labeled evaluation run has been
 recorded, so don't describe them as calibrated or quote an accuracy for them. That changes only when a
 run is recorded at the end of this page.
@@ -71,10 +71,10 @@ From the repository root. If `xcode-select` points somewhere other than the pinn
 commands with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`, as `Scripts/env.sh` does.
 
 ```sh
-cd Packages/ClearSpaceKit
-swift run -c release clearspace-similarity-eval --manifest /path/to/pairs.json
-swift run -c release clearspace-similarity-eval --manifest /path/to/pairs.json --sweep /path/to/candidates.json
-swift run -c release clearspace-similarity-eval --manifest /path/to/pairs.json --format json > report.json
+cd Packages/WinnowKit
+swift run -c release winnow-similarity-eval --manifest /path/to/pairs.json
+swift run -c release winnow-similarity-eval --manifest /path/to/pairs.json --sweep /path/to/candidates.json
+swift run -c release winnow-similarity-eval --manifest /path/to/pairs.json --format json > report.json
 ```
 
 A sweep file is a list of candidates. Each candidate needs its own `calibrationRevision`, and fields you

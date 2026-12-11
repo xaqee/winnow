@@ -25,14 +25,14 @@ struct PathPolicyTests {
     }
 
     @Test func libraryNeedsAMatchingRule() {
-        let policy = PathPolicy.standard(home: "/Users/me", appDataPaths: ["/Users/me/Library/Application Support/ClearSpace"])
+        let policy = PathPolicy.standard(home: "/Users/me", appDataPaths: ["/Users/me/Library/Application Support/Winnow"])
         let cache = "/Users/me/Library/Caches/Google/Chrome/Default"
         #expect(!policy.mayModify(cache))
         #expect(policy.mayModify(cache, ruleRoot: "/Users/me/Library/Caches/Google/Chrome"))
         #expect(!policy.mayModify("/Users/me/Library/Caches/Google/Chrome", ruleRoot: "/Users/me/Library/Caches/Google/Chrome"))
         #expect(!policy.mayModify("/Users/me/Library/Developer/Xcode/Archives/2024", ruleRoot: "/Users/me/Library/Developer/Xcode/Archives"))
         #expect(!policy.mayModify("/Users/me/Library/Mail/V10", ruleRoot: "/Users/me/Library/Mail"))
-        #expect(!policy.mayModify("/Users/me/Library/Application Support/ClearSpace/Journal.sqlite"))
+        #expect(!policy.mayModify("/Users/me/Library/Application Support/Winnow/Journal.sqlite"))
         #expect(policy.mayModify("/Users/me/Downloads/setup.dmg"))
         #expect(!policy.mayModify("/Volumes/Backup/.Trashes"))
     }

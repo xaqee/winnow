@@ -55,7 +55,7 @@ struct ResultsFreshnessBanner: View {
             .padding(.vertical, 12)
             .card()
         } else if model.resultsAreSaved, let core = model.core {
-            Muted("Saved results from \(Fmt.relative(core.finishedAt)), checked against the disk when Mac Cleaner opened.", size: 12)
+            Muted("Saved results from \(Fmt.relative(core.finishedAt)), checked against the disk when Winnow opened.", size: 12)
         }
     }
 }
@@ -118,7 +118,7 @@ private struct ChangeRow: View {
     }
 }
 
-/// Space macOS or other apps manage. ClearSpace explains it and links to the right place; it never cleans it.
+/// Space macOS or other apps manage. Winnow explains it and links to the right place; it never cleans it.
 struct ManagedStorageSection: View {
     @Environment(AppModel.self) private var model
 

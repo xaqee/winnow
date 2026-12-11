@@ -235,7 +235,7 @@ public enum RuleCatalog {
             id: "system.caches", version: 1, category: .systemCache, name: String(localized: "System-wide caches"),
             ownerBundleIDs: [], ownerName: nil,
             root: "/Library/Caches", strategy: .reportOnly, safety: .protected, requiresOwnerClosed: false,
-            rebuild: String(localized: "Shared by every account and owned by macOS services. Changing them needs administrator rights, which Mac Cleaner never asks for"),
+            rebuild: String(localized: "Shared by every account and owned by macOS services. Changing them needs administrator rights, which Winnow never asks for"),
             lockLabel: String(localized: "Managed by macOS")
         ),
     ]
@@ -269,7 +269,7 @@ public enum RuleCatalog {
             id: "user.caches.unidentified", version: parent.version, category: parent.category, name: String(localized: "Caches with no identified app"),
             ownerBundleIDs: [], ownerName: nil, root: parent.root, strategy: .reportOnly, safety: .sharedOrAmbiguous,
             requiresOwnerClosed: false,
-            rebuild: String(localized: "No installed app has exactly this folder's name, so Mac Cleaner cannot tell what uses it or whether it is running"),
+            rebuild: String(localized: "No installed app has exactly this folder's name, so Winnow cannot tell what uses it or whether it is running"),
             lockLabel: String(localized: "Owner unknown")
         )
     }

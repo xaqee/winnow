@@ -28,7 +28,7 @@ final class AppServices {
         var home = FileStat.canonicalPath(NSHomeDirectory()) ?? NSHomeDirectory()
         #if DEBUG
         // Debug-only: treat a generated demo folder as home (see Scripts/make-demo-home.swift).
-        if let demo = UserDefaults.standard.string(forKey: "ClearSpaceDemoHome"), let path = FileStat.canonicalPath(demo) {
+        if let demo = UserDefaults.standard.string(forKey: "WinnowDemoHome"), let path = FileStat.canonicalPath(demo) {
             home = path
         }
         #endif
@@ -36,8 +36,8 @@ final class AppServices {
         self.exclusions = exclusions
         var storage = try? StorageLocations.applicationSupport()
         #if DEBUG
-        if UserDefaults.standard.string(forKey: "ClearSpaceDemoHome") != nil {
-            let demoData = URL(fileURLWithPath: home + "/.ClearSpaceData", isDirectory: true)
+        if UserDefaults.standard.string(forKey: "WinnowDemoHome") != nil {
+            let demoData = URL(fileURLWithPath: home + "/.WinnowData", isDirectory: true)
             try? FileManager.default.createDirectory(at: demoData, withIntermediateDirectories: true)
             storage = StorageLocations(directory: demoData)
         }
@@ -58,14 +58,14 @@ final class AppServices {
         scanIndex = storage.flatMap { try? ScanIndexStore(url: $0.scanIndexURL) }
         var installedApps: InstalledAppLookup = WorkspaceInstalledApps()
         #if DEBUG
-        if UserDefaults.standard.string(forKey: "ClearSpaceDemoHome") != nil {
+        if UserDefaults.standard.string(forKey: "WinnowDemoHome") != nil {
             installedApps = DemoInstalledApps(folder: home + "/Applications")
         }
         #endif
         self.installedApps = installedApps
         var appScope = AppRemovalScope(home: home, selfBundleID: Bundle.main.bundleIdentifier)
         #if DEBUG
-        if UserDefaults.standard.string(forKey: "ClearSpaceDemoHome") != nil {
+        if UserDefaults.standard.string(forKey: "WinnowDemoHome") != nil {
             // The demo never reaches the real /Applications.
             appScope = AppRemovalScope(home: home, applicationFolders: [home + "/Applications"], selfBundleID: Bundle.main.bundleIdentifier)
         }
@@ -79,7 +79,7 @@ final class AppServices {
     /// This app's own data, including its cache folder, which is never scanned or cleaned.
     /// Paths are never localized: a translation must not change what is protected.
     private static func appDataPaths(home: String, storage: StorageLocations?) -> [String] {
-        [storage?.directory.path, home + "/Library/Application Support/ClearSpace", Bundle.main.bundleIdentifier.map { home + "/Library/Caches/" + $0 }]
+        [storage?.directory.path, home + "/Library/Application Support/Winnow", Bundle.main.bundleIdentifier.map { home + "/Library/Caches/" + $0 }]
             .compactMap { $0 }
     }
 
@@ -102,7 +102,7 @@ final class AppServices {
         let appData = appDataPaths(home: home, storage: storage)
         var fileSystem: MutationFileSystem = TrashFileSystem()
         #if DEBUG
-        if UserDefaults.standard.string(forKey: "ClearSpaceDemoHome") != nil {
+        if UserDefaults.standard.string(forKey: "WinnowDemoHome") != nil {
             fileSystem = DemoTrashFileSystem(folder: home + "/.Trash")
         }
         #endif

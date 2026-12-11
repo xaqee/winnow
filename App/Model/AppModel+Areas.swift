@@ -217,7 +217,7 @@ struct ManagedStorage: Identifiable, Sendable {
         roots.forEach { walk($0.tree) }
         if !disks.isEmpty {
             rows.append(ManagedStorage(id: "vm", icon: "server.rack", title: String(localized: "Virtual machine disks"), size: disks.reduce(0) { $0 + $1.1 },
-                                       detail: String(localized: "Remove virtual machines inside UTM, Parallels, VMware or Docker so they clean up after themselves. Mac Cleaner only lists them."),
+                                       detail: String(localized: "Remove virtual machines inside UTM, Parallels, VMware or Docker so they clean up after themselves. Winnow only lists them."),
                                        paths: disks.map(\.0)))
         }
         if !libraries.isEmpty {

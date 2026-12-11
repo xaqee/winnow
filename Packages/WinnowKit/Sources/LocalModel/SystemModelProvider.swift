@@ -31,7 +31,7 @@ public struct SystemModelProvider: LocalModelProvider {
         #if canImport(FoundationModels)
         return SystemModelBridge.availability
         #else
-        return .unavailable(reason: "This build of Mac Cleaner doesn't include on-device language features.")
+        return .unavailable(reason: "This build of Winnow doesn't include on-device language features.")
         #endif
     }
 

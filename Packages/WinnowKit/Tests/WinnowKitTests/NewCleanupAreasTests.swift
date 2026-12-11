@@ -28,7 +28,7 @@ struct AppRemovalTests {
 
     init() throws {
         fx = try Fixture()
-        scope = AppRemovalScope(home: fx.root, applicationFolders: [fx.path("Applications")], selfBundleID: "com.example.clearspace")
+        scope = AppRemovalScope(home: fx.root, applicationFolders: [fx.path("Applications")], selfBundleID: "com.example.winnow")
         // Shaped like the standard policy, rooted in the fixture (the real one protects /private/var).
         let lib = fx.root + "/Library"
         let never = [lib + "/Containers", lib + "/Group Containers", lib + "/Mail", fx.path(".TestTrash")]
@@ -109,7 +109,7 @@ struct AppRemovalTests {
         #expect(FileStat.exists(fx.path("Applications/Foo.app")))
 
         #expect(!scope.mayRemoveApp(bundleID: "com.apple.Safari"))
-        #expect(!scope.mayRemoveApp(bundleID: "com.example.ClearSpace"))
+        #expect(!scope.mayRemoveApp(bundleID: "com.example.Winnow"))
         let noScope = try await executor(withScope: false).execute(plan([item([appTarget])]))
         #expect(noScope.outcomes.first?.messages == ["This location is protected."])
         #expect(FileStat.exists(fx.path("Applications/Foo.app")))

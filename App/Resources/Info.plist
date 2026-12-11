@@ -21,7 +21,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Mac Cleaner</string>
+	<string>Winnow</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -43,14 +43,14 @@
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © 2026 Libin Mathew. All rights reserved.</string>
+	<string>Copyright © Xaqee Private Limited. Licensed under the Apache License 2.0.</string>
 	<key>NSDesktopFolderUsageDescription</key>
-	<string>Mac Cleaner reads your Desktop to measure it and find copies you can review. Nothing changes without your approval.</string>
+	<string>Winnow reads your Desktop to measure it and find copies you can review. Nothing changes without your approval.</string>
 	<key>NSDocumentsFolderUsageDescription</key>
-	<string>Mac Cleaner reads your Documents to measure them and find copies you can review. Nothing changes without your approval.</string>
+	<string>Winnow reads your Documents to measure them and find copies you can review. Nothing changes without your approval.</string>
 	<key>NSDownloadsFolderUsageDescription</key>
-	<string>Mac Cleaner reads your Downloads to find old installers, archives and copies you can review. Nothing changes without your approval.</string>
+	<string>Winnow reads your Downloads to find old installers, archives and copies you can review. Nothing changes without your approval.</string>
 	<key>NSRemovableVolumesUsageDescription</key>
-	<string>Mac Cleaner reads drives you choose to measure them and find copies. Nothing changes without your approval.</string>
+	<string>Winnow reads drives you choose to measure them and find copies. Nothing changes without your approval.</string>
 </dict>
 </plist>

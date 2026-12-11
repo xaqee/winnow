@@ -1,6 +1,6 @@
 # Cleanup rule catalog (version 2)
 
-Rules are data in `Packages/ClearSpaceKit/Sources/CleanupRules/RuleCatalog.swift`. They are reviewed,
+Rules are data in `Packages/WinnowKit/Sources/CleanupRules/RuleCatalog.swift`. They are reviewed,
 shipped with signed releases, and never contain executable instructions. The executor only accepts rule
 targets inside a root accepted by `RuleCatalog.ruleRoots(home:)`, and only the members frozen at review time.
 
@@ -71,7 +71,7 @@ macOS and app version, and disable any rule that cannot be verified.
 
 ## Project build folders (catalog version 1)
 
-Rules are data in `Packages/ClearSpaceKit/Sources/Domain/ProjectArtifacts.swift`. A folder matches only when its
+Rules are data in `Packages/WinnowKit/Sources/Domain/ProjectArtifacts.swift`. A folder matches only when its
 name is exact **and** a marker file sits beside it in the project folder. Every match is manual review and never
 preselected. The executor checks the rule, the folder name and the marker again immediately before the move
 (`PlanReason.projectArtifact`), and the general path policy still applies.
@@ -97,7 +97,7 @@ Not a rule list but an exact derivation from the bundle identifier (`Domain/AppR
 The app must be a third-party `.app` directly in `/Applications` or `~/Applications`, or one subfolder below; its
 Info.plist must still name the same bundle identifier at execution; it must be closed; and it must have no
 privileged helper (`Contents/Library/LaunchServices`), system extension, kernel extension or launch daemon, and be
-removable without an administrator password. Apple apps and ClearSpace itself are never offered.
+removable without an administrator password. Apple apps and Winnow itself are never offered.
 
 | Group | Paths (`<id>` = exact bundle identifier) | Selection |
 | --- | --- | --- |

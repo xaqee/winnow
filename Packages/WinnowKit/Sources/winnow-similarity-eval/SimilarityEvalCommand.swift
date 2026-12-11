@@ -2,7 +2,7 @@ import Domain
 import Foundation
 import SemanticSimilarity
 
-/// `clearspace-similarity-eval --manifest pairs.json [--sweep candidates.json] [--format markdown|json]`
+/// `winnow-similarity-eval --manifest pairs.json [--sweep candidates.json] [--format markdown|json]`
 ///
 /// Measures the similar-file finder against a labeled manifest and prints the report. Read-only:
 /// it reads the manifest, the sweep file and the listed files, and writes only to standard output.
@@ -10,7 +10,7 @@ import SemanticSimilarity
 @main
 struct SimilarityEvalCommand {
     static let usage = """
-        Usage: clearspace-similarity-eval --manifest <pairs.json> [--sweep <candidates.json>] [--format markdown|json]
+        Usage: winnow-similarity-eval --manifest <pairs.json> [--sweep <candidates.json>] [--format markdown|json]
 
           --manifest  Labeled pairs: a JSON list of {"a", "b", "label", "family"?, "media"?}, or
                       {"name": "...", "pairs": [...]}. Labels: likelyCopy, editedVersion, related, different.
@@ -142,7 +142,7 @@ struct SimilarityEvalCommand {
     }
 
     static func fail(_ message: String, code: Int32) -> Never {
-        FileHandle.standardError.write(Data(("clearspace-similarity-eval: " + message + "\n").utf8))
+        FileHandle.standardError.write(Data(("winnow-similarity-eval: " + message + "\n").utf8))
         exit(code)
     }
 }

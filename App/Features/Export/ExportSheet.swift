@@ -65,7 +65,7 @@ extension AppModel {
         }
         let panel = NSSavePanel()
         panel.allowedContentTypes = [options.format == .csv ? .commaSeparatedText : .json]
-        panel.nameFieldStringValue = "Mac Cleaner Findings \(Date().formatted(.iso8601.year().month().day())).\(options.format.rawValue)"
+        panel.nameFieldStringValue = "Winnow Findings \(Date().formatted(.iso8601.year().month().day())).\(options.format.rawValue)"
         panel.canCreateDirectories = true
         guard panel.runModal() == .OK, let url = panel.url else { return false }
         do {
