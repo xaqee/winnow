@@ -15,8 +15,10 @@
    git push origin v1.0.0
    ```
 
-3. The workflow runs the engine tests, builds, packages, and creates the release `v1.0.0` with notes generated from
-   the merged pull requests. If a release for the tag already exists, it adds the disk image to it instead.
+3. The workflow runs the engine tests and the build as two parallel jobs, then creates the release `v1.0.0` with
+   notes generated from the merged pull requests, but only if both jobs pass. If a release for the tag already
+   exists, it adds the disk image to it instead. A run takes roughly 10 to 15 minutes; every step has its own time
+   limit, so a stuck step fails quickly and shows which one it was.
 
 To try the build without publishing anything, open Actions › Release › Run workflow. The disk image is kept as a
 workflow artifact. (GitHub only offers this once the workflow file is on the default branch.)
@@ -54,6 +56,15 @@ The secrets are written to a temporary keychain that the workflow deletes when i
   and `NOTARY_PROFILE` set, it signs, notarizes and staples the disk image too.
 - `Scripts/release.sh` does the whole signed release on a Mac that has the Developer ID identity and a notarytool
   keychain profile (see the comment at its top). It writes the app, a zip and the disk image to `build/release/`.
+
+## Tests that use Vision
+
+Don't call Vision straight from a test. Vision's synchronous requests block their thread while they finish on
+Swift's shared thread pool, and on GitHub's small runners that hung the whole run. Wrap the call in `offPool`
+(`Packages/WinnowKit/Tests/WinnowKitTests/Support.swift`) instead. To check, run the tests with
+`LIBDISPATCH_COOPERATIVE_POOL_STRICT=1`, which limits the pool to one thread: the suite must still finish. (One
+timing test, `deadlineDoesNotWaitForWorkThatIgnoresCancellation`, can miss its 2-second bound in that mode because
+every test shares the single thread; it passes when run on its own.)
 
 ## Not yet verified
 

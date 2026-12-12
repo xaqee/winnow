@@ -107,6 +107,15 @@ func record(_ fixture: Fixture, _ relative: String, root: String? = nil) -> File
                volumeName: "Test", isCloudBacked: false)
 }
 
+/// Runs Vision-backed work on a dispatch queue and awaits it. Vision's synchronous requests block their thread while
+/// they finish on Swift's shared thread pool, so calling them straight from a test thread can use up that pool on a
+/// small CI machine and hang the run. Awaiting frees the test's thread instead.
+func offPool<T: Sendable>(_ work: @escaping @Sendable () -> T) async -> T {
+    await withCheckedContinuation { continuation in
+        DispatchQueue.global(qos: .userInitiated).async { continuation.resume(returning: work()) }
+    }
+}
+
 func randomData(_ count: Int, seed: UInt8 = 1) -> Data {
     var state = UInt64(seed) &* 0x9E37_79B9_7F4A_7C15 | 1
     return Data((0..<count).map { _ in
