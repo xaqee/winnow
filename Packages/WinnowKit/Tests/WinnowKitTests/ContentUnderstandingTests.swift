@@ -5,12 +5,17 @@ import Foundation
 import Testing
 @testable import Categorization
 
-/// Vision text recognition can be missing on a build host; those tests are skipped there.
+/// Vision text recognition can be missing on a build host; those tests are skipped there. The probe runs once, off
+/// Swift's shared thread pool (see `offPool`).
 enum OCRProbe {
-    static let available: Bool = {
-        let lines = TextRecognizer.recognizeLines(in: RenderedText.image(["Probe 4471"])) ?? []
-        return lines.joined(separator: " ").contains("4471")
-    }()
+    private static let probe = Task {
+        await offPool {
+            let lines = TextRecognizer.recognizeLines(in: RenderedText.image(["Probe 4471"])) ?? []
+            return lines.joined(separator: " ").contains("4471")
+        }
+    }
+    static var available: Bool { get async { await probe.value } }
+    static let unavailable: Comment = "Vision text recognition is not available on this Mac"
 }
 
 extension ZipError {
@@ -314,7 +319,7 @@ struct OfficeTextTests {
         #expect(TextExtractor.canExtract("pages", recognizingText: true))
     }
 
-    @Test func extractionNeverChangesTheFiles() throws {
+    @Test func extractionNeverChangesTheFiles() async throws {
         let fx = try Fixture()
         try fx.write("a.docx", OfficeFixtures.docx(paragraphs: OfficeFixtures.invoiceParagraphs))
         try fx.write("b.xlsx", OfficeFixtures.xlsx(sharedStrings: "<si><t>Total</t></si>"))
@@ -322,8 +327,9 @@ struct OfficeTextTests {
         try fx.write("d.pages", OfficeFixtures.iWork(preview: RenderedText.jpeg(["Invoice"])))
         try fx.write("e.png", RenderedText.png(["Receipt"]))
         let before = fx.metadataFingerprint()
-        for name in ["a.docx", "b.xlsx", "c.pptx", "d.pages", "e.png"] {
-            _ = TextExtractor.extract(path: fx.path(name), recognition: TextRecognizer.Options())
+        let paths = ["a.docx", "b.xlsx", "c.pptx", "d.pages", "e.png"].map(fx.path)
+        await offPool {
+            for path in paths { _ = TextExtractor.extract(path: path, recognition: TextRecognizer.Options()) }
         }
         #expect(fx.metadataFingerprint() == before)
     }
@@ -344,11 +350,11 @@ struct OfficeTextTests {
 struct TextRecognitionTests {
     static let invoice = ["INVOICE 4471", "Bill to: Example Ltd", "Total due $144.00"]
 
-    @Test(.enabled(if: OCRProbe.available)) func picturesAreReadOnDevice() throws {
+    @Test(.enabled(OCRProbe.unavailable) { await OCRProbe.available }) func picturesAreReadOnDevice() async throws {
         let fx = try Fixture()
         let path = try fx.write("note.png", RenderedText.png(Self.invoice))
         let options = TextRecognizer.Options()
-        let text = try #require(TextExtractor.extract(path: path, recognition: options))
+        let text = try #require(await offPool { TextExtractor.extract(path: path, recognition: options) })
         #expect(text.source == .textRecognition)
         #expect(!text.hasTextLayer)
         #expect(text.text.contains("INVOICE 4471"))
@@ -358,13 +364,13 @@ struct TextRecognitionTests {
         #expect(text.revision.contains("fast"))
     }
 
-    @Test(.enabled(if: OCRProbe.available)) func recognitionIsBounded() throws {
+    @Test(.enabled(OCRProbe.unavailable) { await OCRProbe.available }) func recognitionIsBounded() async throws {
         let fx = try Fixture()
         let path = try fx.write("wide.png", RenderedText.png(Self.invoice, width: 1400))
-        let scaled = try #require(TextRecognizer.recognizeImage(path: path, options: .init(maxPixelDimension: 900)))
+        let scaled = try #require(await offPool { TextRecognizer.recognizeImage(path: path, options: .init(maxPixelDimension: 900)) })
         #expect(scaled.coverageDescription == "Picture scaled to 900 pixels and read by text recognition")
         #expect(scaled.text.contains("4471"))
-        let capped = try #require(TextRecognizer.recognizeImage(path: path, maxCharacters: 5))
+        let capped = try #require(await offPool { TextRecognizer.recognizeImage(path: path, maxCharacters: 5) })
         #expect(capped.text.count == 5 && capped.truncated)
         #expect(capped.coverageDescription.hasSuffix("first 5 characters kept"))
         #expect(TextRecognizer.recognizeImage(path: path, options: .init(maxSourcePixels: 1000)) == nil)
@@ -374,14 +380,14 @@ struct TextRecognitionTests {
         #expect(TextRecognizer.recognizeImage(path: path, options: .init(cancel: cancel)) == nil)
     }
 
-    @Test(.enabled(if: OCRProbe.available)) func scannedPDFPagesAreRecognized() throws {
+    @Test(.enabled(OCRProbe.unavailable) { await OCRProbe.available }) func scannedPDFPagesAreRecognized() async throws {
         let fx = try Fixture()
         let path = fx.path("scan.pdf")
         RenderedText.scannedPDF(pages: [["Page one invoice"], ["Page two total"], ["Page three hidden"], ["Page four"]], at: path)
         let layer = try #require(TextExtractor.extract(path: path))
         #expect(layer.source == .textLayer && !layer.hasTextLayer && layer.totalPages == 4)
         let options = TextRecognizer.Options(maxPages: 2)
-        let text = try #require(TextExtractor.extract(path: path, recognition: options))
+        let text = try #require(await offPool { TextExtractor.extract(path: path, recognition: options) })
         #expect(text.source == .textRecognition && !text.hasTextLayer)
         #expect(text.pagesRead == 2 && text.totalPages == 4 && text.truncated)
         #expect(text.text.contains("Page one invoice") && text.text.contains("Page two total"))
@@ -390,29 +396,32 @@ struct TextRecognitionTests {
         #expect(text.revision == TextExtractor.revision + "+" + TextRecognizer.revision(for: options))
     }
 
-    @Test(.enabled(if: OCRProbe.available)) func iWorkPreviewsAreReadHonestly() throws {
+    @Test(.enabled(OCRProbe.unavailable) { await OCRProbe.available }) func iWorkPreviewsAreReadHonestly() async throws {
         let fx = try Fixture()
         let preview = RenderedText.jpeg(["Quarterly report", "Invoice 2026-114"])
-        let pages = try #require(TextExtractor.extract(path: fx.write("Report.pages", OfficeFixtures.iWork(preview: preview)),
-                                                       recognition: .init()))
+        let reportPath = try fx.write("Report.pages", OfficeFixtures.iWork(preview: preview))
+        let pages = try #require(await offPool { TextExtractor.extract(path: reportPath, recognition: .init()) })
         #expect(pages.source == .previewRecognition && !pages.hasTextLayer && !pages.isComplete)
         #expect(pages.text.contains("Quarterly report"))
         #expect(pages.coverageDescription == "First page preview only, read by text recognition")
         #expect(pages.revision.hasPrefix(OfficeTextExtractor.previewRevision + "+" + TextRecognizer.revision))
 
-        let deck = try #require(TextExtractor.extract(path: fx.write("Deck.key", OfficeFixtures.iWork(preview: preview)), recognition: .init()))
+        let deckPath = try fx.write("Deck.key", OfficeFixtures.iWork(preview: preview))
+        let deck = try #require(await offPool { TextExtractor.extract(path: deckPath, recognition: .init()) })
         #expect(deck.coverageDescription == "First slide preview only, read by text recognition")
 
         // iWork '09 kept a QuickLook PDF preview instead.
         RenderedText.scannedPDF(pages: [["Old format preview"]], at: fx.path("preview-source.pdf"))
         let legacyPreview = try Data(contentsOf: URL(fileURLWithPath: fx.path("preview-source.pdf")))
         let legacy = OfficeFixtures.iWork(preview: legacyPreview, previewName: "QuickLook/Preview.pdf")
-        let old = try #require(TextExtractor.extract(path: fx.write("Old.pages", legacy), recognition: .init()))
+        let oldPath = try fx.write("Old.pages", legacy)
+        let old = try #require(await offPool { TextExtractor.extract(path: oldPath, recognition: .init()) })
         #expect(old.text.contains("Old format preview"))
 
         // Package folders are read too, but only through real subfolders.
         try fx.write("Folder.numbers/preview.jpg", preview)
-        let package = try #require(TextExtractor.extract(path: fx.path("Folder.numbers"), recognition: .init()))
+        let packagePath = fx.path("Folder.numbers")
+        let package = try #require(await offPool { TextExtractor.extract(path: packagePath, recognition: .init()) })
         #expect(package.coverageDescription == "First sheet preview only, read by text recognition")
         try fx.write("Elsewhere/Thumbnail.jpg", preview)
         try fx.mkdir("Linked.pages")
@@ -518,28 +527,31 @@ struct ContentCategoryTests {
         #expect(!Categorizer(mode: .metadataOnly).wantsContent(fakeRecord("a.docx", size: 1_000)))
     }
 
-    @Test(.enabled(if: OCRProbe.available)) func receiptPictureIsFoundByRecognizedText() throws {
+    @Test(.enabled(OCRProbe.unavailable) { await OCRProbe.available }) func receiptPictureIsFoundByRecognizedText() async throws {
         let fx = try Fixture()
         let lines = TextRecognitionTests.invoice
         try fx.write("Downloads/capture-0412.png", RenderedText.png(lines))
         try fx.write("Desktop/Screenshot 2026-03-01 at 10.00.00.png", RenderedText.png(lines))
         let categorizer = Categorizer(mode: .contentAware)
-        let capture = categorizer.classify(record(fx, "Downloads/capture-0412.png"))
+        let captureFile = record(fx, "Downloads/capture-0412.png")
+        let shotFile = record(fx, "Desktop/Screenshot 2026-03-01 at 10.00.00.png")
+        let capture = await offPool { categorizer.classify(captureFile) }
         let receipt = try #require(capture.first { $0.category == .receipts })
         #expect(receipt.band == .likely)
         #expect(receipt.evidence.hasPrefix("Text recognized in the picture mentions “invoice”"))
         #expect(receipt.coverage == "Picture read by text recognition")
         #expect(!capture.contains { $0.category == .screenshots })
-        let shot = categorizer.classify(record(fx, "Desktop/Screenshot 2026-03-01 at 10.00.00.png"))
+        let shot = await offPool { categorizer.classify(shotFile) }
         #expect(shot.contains { $0.category == .screenshots && $0.evidence == "Named like a screenshot" })
         #expect(shot.contains { $0.category == .receipts })
     }
 
-    @Test(.enabled(if: OCRProbe.available)) func scannedPDFStaysAScanAndCanBeAReceipt() throws {
+    @Test(.enabled(OCRProbe.unavailable) { await OCRProbe.available }) func scannedPDFStaysAScanAndCanBeAReceipt() async throws {
         let fx = try Fixture()
         try fx.mkdir("Scans")
         RenderedText.scannedPDF(pages: [TextRecognitionTests.invoice], at: fx.path("Scans/doc-0001.pdf"))
-        let predictions = Categorizer(mode: .contentAware).classify(record(fx, "Scans/doc-0001.pdf"))
+        let file = record(fx, "Scans/doc-0001.pdf")
+        let predictions = await offPool { Categorizer(mode: .contentAware).classify(file) }
         let scan = try #require(predictions.first { $0.category == .scans })
         #expect(scan.band == .strong && scan.evidence == "PDF pages are images with no text layer")
         #expect(scan.coverage == "All 1 page read by text recognition")
@@ -548,10 +560,11 @@ struct ContentCategoryTests {
         #expect(receipt.evidence.hasPrefix("Text recognized in the scanned pages mentions"))
     }
 
-    @Test(.enabled(if: OCRProbe.available)) func iWorkPreviewCanMakeAReceipt() throws {
+    @Test(.enabled(OCRProbe.unavailable) { await OCRProbe.available }) func iWorkPreviewCanMakeAReceipt() async throws {
         let fx = try Fixture()
         try fx.write("Quote.pages", OfficeFixtures.iWork(preview: RenderedText.jpeg(TextRecognitionTests.invoice)))
-        let predictions = Categorizer(mode: .contentAware).classify(record(fx, "Quote.pages"))
+        let file = record(fx, "Quote.pages")
+        let predictions = await offPool { Categorizer(mode: .contentAware).classify(file) }
         #expect(predictions.contains { $0.category == .workDocuments })
         let receipt = try #require(predictions.first { $0.category == .receipts })
         #expect(receipt.evidence.hasPrefix("Text recognized in the document preview mentions"))

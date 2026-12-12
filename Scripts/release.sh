@@ -6,6 +6,7 @@
 #   SIGN_IDENTITY          e.g. "Developer ID Application: Your Name (TEAMID)"
 #   NOTARY_PROFILE         a notarytool keychain profile (xcrun notarytool store-credentials NAME ...)
 #   NOTARY_KEYCHAIN        optional; the keychain holding that profile, when it is not the default one
+#   SKIP_TESTS             optional; set when the tests already ran elsewhere (the Release workflow runs them in parallel)
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 cd "$ROOT"
@@ -27,7 +28,7 @@ security find-identity -v -p codesigning | grep -qF "$SIGN_IDENTITY" || { echo "
 OUT="build/release"
 rm -rf "$OUT"
 mkdir -p "$OUT"
-Scripts/test.sh
+[ -n "${SKIP_TESTS:-}" ] || Scripts/test.sh
 
 xcodebuild -project Winnow.xcodeproj -scheme Winnow -configuration Release -derivedDataPath build/DerivedData \
   -archivePath "$OUT/Winnow.xcarchive" archive \
