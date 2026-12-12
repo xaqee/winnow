@@ -125,7 +125,7 @@ private struct FolderStep: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(Palette.accent)
+                .foregroundStyle(Palette.accentText)
                 .padding(.horizontal, 14)
             }
             .cardList()

@@ -66,6 +66,7 @@ struct AboutView: View {
                     Link("Source Code", destination: AppInfo.sourceURL)
                 }
                 .buttonStyle(.link)
+                .foregroundStyle(Palette.accentText)
             }
             .font(.system(size: 11))
             .padding(.top, 10)
@@ -208,7 +209,7 @@ private struct EmblemFrame: View {
         let enter = Motion.easeOut(Motion.progress(t, 0, 0.9))
         let breathe = 1 + 0.04 * sin(t * 2 * .pi / 5)
         ZStack {
-            RadialGradient(colors: [Palette.accent.opacity(0.26), Palette.accent.opacity(0)], center: .center, startRadius: 4, endRadius: 98)
+            RadialGradient(colors: [Palette.glow.opacity(0.26), Palette.glow.opacity(0)], center: .center, startRadius: 4, endRadius: 98)
                 .scaleEffect(breathe * (0.7 + 0.3 * enter))
                 .opacity(enter)
             Circle()

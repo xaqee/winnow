@@ -161,7 +161,7 @@ private struct PlanFigure: View {
                 Text(value)
                     .font(.system(size: 17, weight: .bold))
                     .monospacedDigit()
-                    .foregroundStyle(emphasized ? Palette.accent : Palette.text)
+                    .foregroundStyle(emphasized ? Palette.accentText : Palette.text)
                     .lineLimit(1)
             }
             Muted(verbatim: detail, size: 11)
@@ -179,11 +179,11 @@ struct FreeRing: View {
     var lineWidth: CGFloat = 9
 
     var body: some View {
-        let tint = isLow ? Palette.warn : Palette.accent
+        let tint = isLow ? AnyShapeStyle(Palette.warn) : AnyShapeStyle(Brand.ring)
         let style = StrokeStyle(lineWidth: lineWidth, lineCap: .round)
         ZStack {
             Circle().stroke(Palette.line, lineWidth: lineWidth)
-            Circle().trim(from: 0, to: min(1, afterCleanup)).stroke(tint.opacity(0.35), style: style).rotationEffect(.degrees(-90))
+            Circle().trim(from: 0, to: min(1, afterCleanup)).stroke(tint, style: style).opacity(0.35).rotationEffect(.degrees(-90))
             Circle().trim(from: 0, to: min(1, free)).stroke(tint, style: style).rotationEffect(.degrees(-90))
             VStack(spacing: 0) {
                 Text("\(Int((free * 100).rounded()))%")
@@ -440,7 +440,7 @@ private struct SizeBar: View {
             .fill(Palette.line)
             .frame(width: 84, height: 4)
             .overlay(alignment: .leading) {
-                Capsule().fill(Palette.accent).frame(width: fraction > 0 ? max(4, 84 * min(1, fraction)) : 0)
+                Capsule().fill(Brand.sweep(filling: fraction)).frame(width: fraction > 0 ? max(4, 84 * min(1, fraction)) : 0)
             }
             .accessibilityHidden(true)
     }
@@ -460,6 +460,7 @@ private struct LargestFilesSection: View {
                         Muted("Size alone is not a reason to remove a file")
                         Button("Disk Explorer") { model.go(.explorer) }
                             .buttonStyle(.link)
+                            .foregroundStyle(Palette.accentText)
                             .font(.system(size: 12))
                     }
                 }

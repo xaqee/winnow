@@ -60,6 +60,7 @@ struct CachesView: View {
                             .font(.system(size: 12))
                     }
                     .buttonStyle(.link)
+                    .foregroundStyle(Palette.accentText)
                 }
                 AdaptiveStack {
                     Muted("Rebuilding costs time or internet. It is a storage choice, not a repair.")

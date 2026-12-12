@@ -288,7 +288,7 @@ private struct StepRow: View {
                     .foregroundStyle(state == .waiting || state == .skipped ? Palette.text3 : Palette.text)
                 Text(status)
                     .font(.system(size: 11.5, weight: state == .running ? .medium : .regular))
-                    .foregroundStyle(state == .running ? Palette.accent : Palette.text3)
+                    .foregroundStyle(state == .running ? Palette.accentText : Palette.text3)
                     .contentTransition(.opacity)
             }
             .padding(.top, 5)
@@ -661,7 +661,7 @@ private struct LocationRow: View {
         switch root.state {
         case .waiting: Muted("Waiting", size: 11.5)
         case .scanning:
-            Text("Scanning…").font(.system(size: 11.5, weight: .semibold)).foregroundStyle(Palette.accent)
+            Text("Scanning…").font(.system(size: 11.5, weight: .semibold)).foregroundStyle(Palette.accentText)
         case .done:
             Text(Fmt.bytes(root.allocatedBytes) + (root.isCloudSynced ? " · in iCloud" : ""))
                 .font(.system(size: 11.5, weight: .semibold))

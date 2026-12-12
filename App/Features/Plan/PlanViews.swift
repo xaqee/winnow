@@ -99,7 +99,7 @@ private struct FreeSpaceMeter: View {
             GeometryReader { geo in
                 HStack(spacing: 2) {
                     Rectangle().fill(Palette.text3).frame(width: geo.size.width * Double(volume.availableCapacity) / total)
-                    Rectangle().fill(Palette.accent).frame(width: geo.size.width * Double(model.planSize + model.trashWaitingSize) / total)
+                    Rectangle().fill(LinearGradient(gradient: Brand.sweep, startPoint: .leading, endPoint: .trailing)).frame(width: geo.size.width * Double(model.planSize + model.trashWaitingSize) / total)
                     Spacer(minLength: 0)
                 }
                 .background(Palette.hover)

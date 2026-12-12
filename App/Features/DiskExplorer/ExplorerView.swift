@@ -74,7 +74,7 @@ private struct Breadcrumbs: View {
                 if index == stack.count - 1 {
                     Text(node.name).font(.system(size: 13, weight: .semibold))
                 } else {
-                    Button(node.name) { model.popExplorer(to: index) }.buttonStyle(.link)
+                    Button(node.name) { model.popExplorer(to: index) }.buttonStyle(.link).foregroundStyle(Palette.accentText)
                 }
             }
             Spacer(minLength: 8)

@@ -133,6 +133,7 @@ struct ManagedStorageSection: View {
                         Finder.openSettings("x-apple.systempreferences:com.apple.settings.Storage")
                     }
                     .buttonStyle(.link)
+                    .foregroundStyle(Palette.accentText)
                     .font(.system(size: 12))
                 }
                 VStack(spacing: 0) {
