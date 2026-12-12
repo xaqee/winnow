@@ -1,26 +1,63 @@
 import AppKit
 import SwiftUI
 
-/// Design tokens from the Guided prototype, resolved per appearance.
+/// Brand colors that are used as themselves rather than through a role in `Palette`. Light values
+/// are the brand guide's; on dark the sweep switches to its brighter set.
+enum Brand {
+    static let magenta = Palette.dynamic(light: 0xA63D70, dark: 0xC2447F)
+    static let coral = Palette.dynamic(light: 0xDD6A4C, dark: 0xF0825A)
+    static let orange = Palette.dynamic(light: 0xF0A03F, dark: 0xFFC861)
+
+    /// The sweep, magenta to orange. A line or a single band (bars, rings, dividers), never a wash
+    /// behind text.
+    static var sweep: Gradient {
+        Gradient(stops: [.init(color: magenta, location: 0), .init(color: coral, location: 0.55), .init(color: orange, location: 1)])
+    }
+
+    /// The sweep closed into a loop, so a full ring has no seam.
+    static var sweepLoop: Gradient { Gradient(colors: [magenta, coral, orange, coral, magenta]) }
+
+    /// The sweep for the filled part of a track that is `fraction` full. The gradient spans the whole
+    /// track, so a fuller bar shows more of it.
+    static func sweep(filling fraction: Double) -> LinearGradient {
+        LinearGradient(gradient: sweep, startPoint: .leading, endPoint: UnitPoint(x: 1 / max(0.01, min(1, fraction)), y: 0.5))
+    }
+
+    /// The sweep around a ring whose arc starts at 12 o'clock (stroke, then rotate by -90°). It begins
+    /// a little before the arc so the round start cap is magenta rather than the orange end.
+    static var ring: AngularGradient {
+        AngularGradient(gradient: sweep, center: .center, startAngle: .degrees(-8), endAngle: .degrees(352))
+    }
+}
+
+/// Design tokens, resolved per appearance. Light follows the brand guide: ink on white, plum controls
+/// with cream text, magenta links and labels. Dark is the brand's deep-plum field: cream text and orange
+/// accents with deep-plum text on top (magenta is too dim to read there).
 enum Palette {
-    static let background = dynamic(light: 0xFFFFFF, dark: 0x1D2125)
-    static let canvas = dynamic(light: 0xF6F7F8, dark: 0x15181B)
-    static let raised = dynamic(light: 0xFBFBFC, dark: 0x191C20)
-    static let text = dynamic(light: 0x16191D, dark: 0xF2F4F6)
-    static let text2 = dynamic(light: 0x454B53, dark: 0xC6CCD3)
-    static let text3 = dynamic(light: 0x5E656E, dark: 0xA0A8B1)
-    static let line = dynamic(light: 0x101820, dark: 0xFFFFFF, lightAlpha: 0.10, darkAlpha: 0.10)
-    static let hover = dynamic(light: 0x101820, dark: 0xFFFFFF, lightAlpha: 0.05, darkAlpha: 0.07)
-    static let accent = dynamic(light: 0x0B6E62, dark: 0x3FCDB8)
-    static let onAccent = dynamic(light: 0xFFFFFF, dark: 0x03231E)
-    static let selection = dynamic(light: 0x0B6E62, dark: 0x3FCDB8, lightAlpha: 0.11, darkAlpha: 0.15)
+    static let background = dynamic(light: 0xFFFFFF, dark: 0x2B0F26)
+    static let canvas = dynamic(light: 0xFAF6F8, dark: 0x1E0A1A)
+    static let raised = dynamic(light: 0xFDFAFC, dark: 0x240C20)
+    static let text = dynamic(light: 0x2A1526, dark: 0xFBF1EA)
+    static let text2 = dynamic(light: 0x46313F, dark: 0xE2D1DB)
+    static let text3 = dynamic(light: 0x5E4A58, dark: 0xBBA6B3)
+    static let line = dynamic(light: 0x2A1526, dark: 0xFBF1EA, lightAlpha: 0.10, darkAlpha: 0.10)
+    static let hover = dynamic(light: 0x2A1526, dark: 0xFBF1EA, lightAlpha: 0.05, darkAlpha: 0.07)
+    /// Controls, primary buttons and icons.
+    static let accent = dynamic(light: 0x401738, dark: 0xF0A03F)
+    static let onAccent = dynamic(light: 0xFBF1EA, dark: 0x2B0F26)
+    /// Links, labels and figures set apart by color. On light, plum is too close to body text for this.
+    static let accentText = dynamic(light: 0xA63D70, dark: 0xF0A03F)
+    /// Halos and glows behind the brand's moments. Decoration only, never text.
+    static let glow = Brand.magenta
+    static let selection = dynamic(light: 0xA63D70, dark: 0xC2447F, lightAlpha: 0.10, darkAlpha: 0.22)
     // Tinted fills are translucent so they read as colored glass over frosted surfaces.
     static let okBackground = dynamic(light: 0x12A27A, dark: 0x3FCDB8, lightAlpha: 0.14, darkAlpha: 0.14)
     static let ok = dynamic(light: 0x0D6249, dark: 0x7FE3D0)
-    static let tintBackground = dynamic(light: 0x0B8A7A, dark: 0x3FCDB8, lightAlpha: 0.13, darkAlpha: 0.14)
-    static let tintText = dynamic(light: 0x075449, dark: 0x9EEADF)
-    static let warnBackground = dynamic(light: 0xF5B43C, dark: 0xF5B43C, lightAlpha: 0.2, darkAlpha: 0.14)
-    static let warn = dynamic(light: 0x7A4E00, dark: 0xF3C66B)
+    static let tintBackground = dynamic(light: 0xA63D70, dark: 0xF0A03F, lightAlpha: 0.12, darkAlpha: 0.16)
+    static let tintText = dynamic(light: 0x8E3260, dark: 0xFFC861)
+    // Warnings are coral on dark so they don't read as the orange accent and labels.
+    static let warnBackground = dynamic(light: 0xF5B43C, dark: 0xF0825A, lightAlpha: 0.2, darkAlpha: 0.18)
+    static let warn = dynamic(light: 0x7A4E00, dark: 0xFF9A78)
 
     /// Categorical series for folders: never the only signal (labels and lists accompany it).
     static let series: [Color] = [0x2563C9, 0xA16207, 0xBE3A6E, 0x007E9E, 0xC2410C, 0x8B5CC7, 0x4B7A32].map { hex($0) }
@@ -62,15 +99,15 @@ enum Radius {
     static let nestedMinimum: CGFloat = 8
 }
 
-/// The window's backdrop: a cool base and soft color fields that the glass cards and controls
-/// refract.
+/// The window's backdrop: a white or deep-plum base and faint brand-colored fields that the glass
+/// cards and controls refract. Faint, so white or deep plum still carries the layout.
 enum Backdrop {
-    static let baseTop = Palette.dynamic(light: 0xEAF1F3, dark: 0x0D1114)
-    static let baseBottom = Palette.dynamic(light: 0xF3F1F7, dark: 0x111319)
-    static let glowTeal = Palette.dynamic(light: 0x2BC4AE, dark: 0x139A87, lightAlpha: 0.42, darkAlpha: 0.42)
-    static let glowBlue = Palette.dynamic(light: 0x5E8BF0, dark: 0x2B57C8, lightAlpha: 0.32, darkAlpha: 0.36)
-    static let glowViolet = Palette.dynamic(light: 0xB08CF5, dark: 0x6D45C9, lightAlpha: 0.3, darkAlpha: 0.3)
-    static let glowWarm = Palette.dynamic(light: 0xF7B98B, dark: 0xA8532C, lightAlpha: 0.3, darkAlpha: 0.2)
+    static let baseTop = Palette.dynamic(light: 0xFDFAFB, dark: 0x2B0F26)
+    static let baseBottom = Palette.dynamic(light: 0xFAF6F8, dark: 0x1C0918)
+    static let glowMagenta = Palette.dynamic(light: 0xA63D70, dark: 0xC2447F, lightAlpha: 0.1, darkAlpha: 0.3)
+    static let glowOrange = Palette.dynamic(light: 0xF0A03F, dark: 0xFFC861, lightAlpha: 0.14, darkAlpha: 0.1)
+    static let glowPlum = Palette.dynamic(light: 0x401738, dark: 0x6E2A63, lightAlpha: 0.06, darkAlpha: 0.5)
+    static let glowCoral = Palette.dynamic(light: 0xDD6A4C, dark: 0xF0825A, lightAlpha: 0.1, darkAlpha: 0.14)
 }
 
 enum Appearance: String, CaseIterable, Identifiable {

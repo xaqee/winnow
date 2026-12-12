@@ -10,7 +10,7 @@ import UniformTypeIdentifiers
 // nested in glass are quiet fills (`inset()`), because glass on glass muddies both. Buttons keep
 // the bordered styles: on macOS 27.0.1 the glass button styles look disabled in an inactive window.
 
-/// The colorful field the window sits on. Soft radial glows over a cool base, drawn with
+/// The colorful field the window sits on. Soft radial glows over a light or deep-plum base, drawn with
 /// gradients rather than blur filters so it costs nothing to redraw. Opaque, so it can stand in
 /// for a window background. Reduce Transparency gets the plain canvas.
 struct WindowBackdrop: View {
@@ -25,10 +25,10 @@ struct WindowBackdrop: View {
                 let reach = max(size.width, size.height)
                 ZStack {
                     LinearGradient(colors: [Backdrop.baseTop, Backdrop.baseBottom], startPoint: .top, endPoint: .bottom)
-                    glow(Backdrop.glowTeal, at: UnitPoint(x: 0.08, y: 0.02), radius: reach * 0.62)
-                    glow(Backdrop.glowBlue, at: UnitPoint(x: 0.95, y: 0.12), radius: reach * 0.55)
-                    glow(Backdrop.glowViolet, at: UnitPoint(x: 0.82, y: 0.98), radius: reach * 0.6)
-                    glow(Backdrop.glowWarm, at: UnitPoint(x: 0.1, y: 0.95), radius: reach * 0.48)
+                    glow(Backdrop.glowMagenta, at: UnitPoint(x: 0.08, y: 0.02), radius: reach * 0.62)
+                    glow(Backdrop.glowOrange, at: UnitPoint(x: 0.95, y: 0.12), radius: reach * 0.55)
+                    glow(Backdrop.glowPlum, at: UnitPoint(x: 0.82, y: 0.98), radius: reach * 0.6)
+                    glow(Backdrop.glowCoral, at: UnitPoint(x: 0.1, y: 0.95), radius: reach * 0.48)
                 }
             }
             .accessibilityHidden(true)
@@ -233,13 +233,16 @@ struct BrandMark: View {
 struct ProgressBar: View {
     let fraction: Double
     var height: CGFloat = 6
-    var tint: Color = Palette.accent
+    /// A solid color for a state such as low space; otherwise the brand sweep.
+    var tint: Color? = nil
 
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
                 Capsule().fill(Palette.hover)
-                Capsule().fill(tint.gradient).frame(width: max(0, min(1, fraction)) * geo.size.width)
+                Capsule()
+                    .fill(tint.map { AnyShapeStyle($0.gradient) } ?? AnyShapeStyle(Brand.sweep(filling: fraction)))
+                    .frame(width: max(0, min(1, fraction)) * geo.size.width)
             }
         }
         .frame(height: height)

@@ -24,7 +24,7 @@ struct PrivacyPolicyView: View {
                     if let directory = model.services.storage?.directory {
                         Button("Show Winnow’s Data in Finder") { Finder.reveal([directory.path]) }
                             .buttonStyle(.link)
-                            .foregroundStyle(Palette.accent)
+                            .foregroundStyle(Palette.accentText)
                     }
                 }
                 PolicySection(icon: "sparkles", title: "Apple Intelligence (optional)") {
@@ -44,7 +44,7 @@ struct PrivacyPolicyView: View {
                 PolicySection(icon: "envelope", title: "Contact") {
                     Text("Questions about privacy or Winnow? The support page opens in your web browser, where that site’s own privacy policy applies.")
                     Link("Contact Support", destination: AppInfo.supportURL)
-                        .foregroundStyle(Palette.accent)
+                        .foregroundStyle(Palette.accentText)
                 }
             }
             .padding(.horizontal, 32)

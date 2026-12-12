@@ -209,7 +209,7 @@ private struct VolumeCard: View {
         let volume = model.volume
         VStack(alignment: .leading, spacing: 6) {
             Text(volume.name).font(.system(size: 12, weight: .semibold))
-            ProgressBar(fraction: volume.usedFraction, height: 5, tint: volume.isLow ? Palette.warn : Palette.accent)
+            ProgressBar(fraction: volume.usedFraction, height: 5, tint: volume.isLow ? Palette.warn : nil)
             Muted("\(Fmt.bytes(volume.availableCapacity)) free of \(Fmt.bytes(volume.totalCapacity))")
         }
         .padding(10)

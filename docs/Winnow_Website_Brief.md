@@ -287,23 +287,29 @@ Generate `{current year}` at build or render time, never by hand. The app does t
 
 ### 5.1 Colors
 
-These match the app. Define them as CSS custom properties with a dark-mode set.
+These match the app, which uses the brand palette. Define them as CSS custom properties with a dark-mode set.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--accent` | `#0B6E62` | `#3FCDB8` | Links, primary button, highlights |
-| `--accent-soft` | `#0B6E62` at 11% | `#3FCDB8` at 15% | Selected states, chips |
-| `--text` | `#16191D` | `#F2F4F6` | Body text |
-| `--background` | `#FFFFFF` | `#1D2125` | Page background |
+| `--accent` | `#401738` (plum) | `#F0A03F` (orange) | Primary button, controls |
+| `--on-accent` | `#FBF1EA` (cream) | `#2B0F26` (deep plum) | Text on the primary button |
+| `--link` | `#A63D70` (magenta) | `#F0A03F` (orange) | Links and labels |
+| `--accent-soft` | `#A63D70` at 10% | `#C2447F` at 22% | Selected states |
+| `--text` | `#2A1526` (ink) | `#FBF1EA` (cream) | Body text |
+| `--muted` | `#5E4A58` | `#BBA6B3` | Secondary text |
+| `--background` | `#FFFFFF` | `#2B0F26` (deep plum) | Page background |
+
+**Sweep gradient** (bars, rings, dividers; never a wash behind text): `#A63D70` at 0%, `#DD6A4C` at 55%, `#F0A03F`
+at 100%. On dark: `#C2447F`, `#F0825A`, `#FFC861`.
 
 Chart colors (only if you draw charts): `#2563C9`, `#A16207`, `#BE3A6E`, `#007E9E`, `#C2410C`, `#8B5CC7`, `#4B7A32`.
 
-**Backdrop:** the app's windows sit on a soft gradient: mint teal at the top left, pale blue at the top right, and
-lavender with a hint of peach at the bottom (see `00-about-overview.png`). A subtle version of it behind the hero
-ties the site to the app.
+**Backdrop:** the app's windows sit on a faint wash over white: magenta at the top left, orange at the top right,
+coral at the bottom left and plum at the bottom right (see `00-about-overview.png`). In dark mode it is deep plum
+with magenta and plum fields. A subtle version of it behind the hero ties the site to the app.
 
-**The logo's blues vs. the teal accent:** the app icon is deep blue with a cyan ring, while the app's interface
-accent is teal. Use the icon as an image only, and keep the teal accent for interface elements and text links.
+**The app icon:** the icon in the app is still the earlier deep-blue artwork, not yet redrawn in plum. Use the icon
+as an image only.
 
 ### 5.2 Typography
 

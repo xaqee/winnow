@@ -14,7 +14,7 @@ struct MenuBarView: View {
                 Spacer()
                 if volume.isLow { Pill(text: "Low", style: .warn) }
             }
-            ProgressBar(fraction: volume.usedFraction, height: 6, tint: volume.isLow ? Palette.warn : Palette.accent)
+            ProgressBar(fraction: volume.usedFraction, height: 6, tint: volume.isLow ? Palette.warn : nil)
             Muted("\(Fmt.bytes(volume.availableCapacity)) free of \(Fmt.bytes(volume.totalCapacity))")
             if model.trashWaitingSize > 0 {
                 Muted("\(Fmt.bytes(model.trashWaitingSize)) from cleanups is in Trash")

@@ -75,7 +75,7 @@ private struct SplashFrame: View {
     var body: some View {
         let bloom = Motion.easeOut(Motion.progress(t, 0, 0.9))
         ZStack {
-            RadialGradient(colors: [Palette.accent.opacity(0.2), Palette.accent.opacity(0)], center: .center, startRadius: 0, endRadius: 380)
+            RadialGradient(colors: [Palette.glow.opacity(0.2), Palette.glow.opacity(0)], center: .center, startRadius: 0, endRadius: 380)
                 .scaleEffect(0.6 + 0.4 * bloom)
                 .opacity(bloom)
                 .offset(y: -60)
@@ -150,19 +150,19 @@ private struct SplashFrame: View {
         let sweep = Motion.easeInOut(Motion.progress(t, 1.05, 0.7))
         let head = StorageRing.angle(sweep)
         // Starts and ends on the same color so the finished ring has no seam.
-        let gradient = AngularGradient(colors: [0x17A08E, 0x3FCDB8, 0x17A08E, 0x0B6E62, 0x17A08E].map { Palette.hex($0) }, center: .center)
+        let gradient = AngularGradient(gradient: Brand.sweepLoop, center: .center)
         return ZStack {
             Circle()
                 .trim(from: 0, to: sweep)
                 .stroke(gradient, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 .frame(width: Self.ring, height: Self.ring)
                 .rotationEffect(.degrees(-90))
-                .shadow(color: Palette.accent.opacity(0.45), radius: 8)
+                .shadow(color: Palette.glow.opacity(0.45), radius: 8)
                 .opacity(sweep > 0.001 ? 1 : 0)
             Circle()
                 .fill(.white)
                 .frame(width: 9, height: 9)
-                .shadow(color: Palette.hex(0x3FCDB8), radius: 6)
+                .shadow(color: Brand.orange, radius: 6)
                 .offset(x: cos(head) * radius, y: sin(head) * radius)
                 .opacity(sin(.pi * sweep))
         }

@@ -31,9 +31,9 @@ struct ScanRing: View {
             Circle()
                 .inset(by: lineWidth / 2)
                 .trim(from: 0, to: clamped)
-                .stroke(Palette.accent, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                .stroke(Brand.ring, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
-                .shadow(color: Palette.accent.opacity(0.35), radius: 6)
+                .shadow(color: Palette.glow.opacity(0.35), radius: 6)
                 .animation(reduceMotion ? nil : .spring(duration: 0.7, bounce: 0.1), value: clamped)
             if !reduceMotion {
                 CompletionRipple(finished: finished)
@@ -44,7 +44,7 @@ struct ScanRing: View {
         .background {
             // A background, so the glow can spill past the ring without resizing it.
             Circle()
-                .fill(RadialGradient(colors: [Palette.accent.opacity(finished ? 0.10 : 0.18), Palette.accent.opacity(0)],
+                .fill(RadialGradient(colors: [Palette.glow.opacity(finished ? 0.10 : 0.18), Palette.glow.opacity(0)],
                                      center: .center, startRadius: size * 0.3, endRadius: size * 0.68))
                 .frame(width: size * 1.36, height: size * 1.36)
                 .allowsHitTesting(false)
@@ -90,8 +90,8 @@ private struct RadarSweep: View {
     var body: some View {
         TimelineView(.animation(minimumInterval: ScanTone.frameRate)) { context in
             Circle()
-                .fill(AngularGradient(stops: [.init(color: Palette.accent.opacity(0), location: 0.55),
-                                              .init(color: Palette.accent.opacity(0.22), location: 1)],
+                .fill(AngularGradient(stops: [.init(color: Palette.glow.opacity(0), location: 0.55),
+                                              .init(color: Palette.glow.opacity(0.22), location: 1)],
                                       center: .center, startAngle: .degrees(0), endAngle: .degrees(360)))
                 .rotationEffect(.degrees(ScanTone.cycle(context.date, period: 2.4) * 360))
         }
@@ -172,7 +172,7 @@ struct ScanTrack: View {
                         .transition(.opacity)
                     }
                 case let .filled(fraction):
-                    Capsule().fill(Palette.accent).frame(width: max(height, geo.size.width * max(0, min(1, fraction))))
+                    Capsule().fill(Brand.sweep(filling: fraction)).frame(width: max(height, geo.size.width * max(0, min(1, fraction))))
                 case .idle, .warn:
                     EmptyView()
                 }
